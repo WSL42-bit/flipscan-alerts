@@ -36,11 +36,12 @@ Telegram-meldingen van nieuwe advertenties op Marktplaats, Vinted en eBay. Websi
 
 ## Belangrijkste bestanden
 - `index.js`: alleen opstarten (database, server, Telegram webhook, achtergrondtaken). Laden start niets, dat doet alleen `node index.js`.
-- `src/app.js`: bouwt de Express app. `src/routes/`: `pages.js` (site, login), `api.js` (dashboard API, checkout, live-feed), `bot.js` (Telegram: /start /login /zoekopdrachten /pauze /hervat, admin: /admin /stats /video), `stripe.js` (webhook).
+- `src/app.js`: bouwt de Express app. `src/routes/`: `pages.js` (site, login), `api.js` (dashboard API, checkout, live-feed, status), `bot.js` (Telegram: /start /login /zoekopdrachten /pauze /hervat, admin: /admin /stats /video), `stripe.js` (webhook).
 - `src/searches.js`: zoekopdrachten controleren en opslaan (tot 25 zoekopdrachten, 15 termen, 20 uitsluitwoorden; limieten in `src/config.js`).
 - `src/worker.js`: checkt zoekopdrachten (interval 30/60/90 sec naar aantal termen) en levert meldingen af via een wachtrij in `alert_seen` (opnieuw proberen bij fouten, tot 6 keer of een uur).
 - `src/matching.js`: past een advertentie? Alle woorden in de titel, uitsluitwoorden, rommelfilter (hoesjes, onderdelen, defect, ruil), versheid (plaatsing < 90 min als het platform dat meegeeft), staat, levering, vaste prijs, stille uren.
 - `src/scrapers/`: marktplaats (lrp api, geen Topadvertenties/Admarkt), vinted (svc-catalogue + token, geen promoted), ebay (Browse API, alleen EU, geen "for parts").
+- `src/platforms.js` + `src/scrapers/guard.js`: bewaker om elke scraper. Pauzeert een platform dat blokkeert (eerst een minuut, oplopend tot een half uur, steeds met één proefverzoek), verdeelt de eBay daglimiet (4.500, of `EBAY_DAILY_CALLS`) eerlijk over de zoektermen, en stuurt de beheerder een bericht bij een storing van een half uur. Stand per platform op `/api/status`.
 - `src/livefeed.js`: echte deals voor de site via /api/live-feed + mediaan vraagprijs per zoekterm.
 - `src/growth.js`: dagrapport 09:00 + /stats, bronmeting, planner voor het dealskanaal (`src/channel.js`, elke 40 min 08:00 tot 23:00). Founder en referral logica staat erin maar is bewust NIET gekoppeld aan de checkout.
 - `src/metrics.js`: meet checks en levertijd van het laatste uur, te zien in /stats.
@@ -56,10 +57,9 @@ Telegram-meldingen van nieuwe advertenties op Marktplaats, Vinted en eBay. Websi
 - `db.init()` mag alleen toevoegen (tabellen, kolommen), nooit iets weggooien.
 
 ## Status (22 dec 2026)
-- Live (versie van eind oktober): site, abonnementen, meldingen met filters, live deals, /stats, dealskanaal.
-- Klaar in de repo, nog NIET live: nieuwe site en dashboard, opgeschoonde server in `src/`, betrouwbare wachtrij voor meldingen, idempotente Stripe webhook, beveiligingsheaders, meting in /stats, video.js + ffmpeg in Dockerfile. Zie `docs/LIVE-ZETTEN.md`.
+- Live sinds 22 dec: nieuwe site en dashboard, server in `src/`, wachtrij voor meldingen, idempotente Stripe webhook, beveiligingsheaders, meting in /stats, bewaker per platform.
 - Bewust uit: founder prijs en referral beloning (zie `docs/OPEN-PUNTEN.md` punt 4 en 5). FOUNDER_ENABLED niet op 1 zetten.
-- Nakijken: Vinted gaf op 22 dec 0 advertenties in de live feed.
+- Open: Vinted geeft de Railway server HTTP 403 (zie `docs/OPEN-PUNTEN.md` punt 1). eBay loopt weer zodra de daglimiet is ververst, daarna houdt de bewaker hem eronder (punt 2).
 
 ## Marketing (doel: 100 betalende abonnees)
 - Focus: TikTok en Instagram Reels. Dagelijkse automatische deal-video + 2x per week eigen flip-content met gezicht.

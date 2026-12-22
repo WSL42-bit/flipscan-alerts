@@ -66,6 +66,34 @@ test('worker reliability with PostgreSQL', { skip: !url }, async t => {
       assert.deepEqual(w.sent, ['4', '5']);
     });
 
+    await t.test('a skipped platform (paused, or eBay not due yet) is no error and no baseline; the other platforms carry on', async () => {
+      const w = await world({ platforms: ['vinted', 'ebay'] });
+      const skip = Object.assign(new Error('eBay: nog niet aan de beurt'), { skipped: true, budget: true });
+      w.sources.ebay = { search: async () => { throw skip; } };
+      w.worker = createWorker(db.pool, w.telegram, w.sources);
+      w.items.vinted = [listing(1)];
+      const logged = [];
+      const err = console.error;
+      console.error = m => logged.push(String(m));
+      try {
+        await w.check();
+        assert.deepEqual(await w.state(), ['vinted'], 'eBay krijgt geen baseline zolang hij niet echt is opgehaald');
+        w.items.vinted.unshift(listing(2));
+        await w.check();
+        assert.deepEqual(w.sent, ['2'], 'Vinted meldt gewoon door');
+        assert.deepEqual(w.worker.metrics().scrapeErrors, {}, 'overslaan telt niet als mislukt verzoek');
+        assert.deepEqual(logged, [], 'en vult de log niet');
+      } finally {
+        console.error = err;
+      }
+      // Komt eBay aan de beurt, dan begint hij stil: wat er al staat is geen nieuws
+      w.sources.ebay = { search: async () => [{ ...listing(50), platform: 'ebay' }] };
+      w.worker = createWorker(db.pool, w.telegram, w.sources);
+      await w.check();
+      assert.deepEqual(await w.state(), ['ebay', 'vinted']);
+      assert.deepEqual(w.sent, ['2']);
+    });
+
     await t.test('each platform has its own baseline: a platform that comes back later starts silently', async () => {
       const w = await world({ platforms: ['vinted', 'marktplaats'] });
       w.fail.marktplaats = true;

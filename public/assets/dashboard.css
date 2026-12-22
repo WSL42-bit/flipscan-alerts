@@ -28,6 +28,8 @@ body.app main{min-height:72vh}
 .status.on{background:var(--cream);color:var(--ink)}
 .status.on::before{opacity:1;color:var(--deep);background:var(--deep);animation:pulse 2.2s ease-out infinite}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
+.platnote{flex-basis:100%;margin:0;padding:11px 15px;border-radius:var(--r-sm);background:rgba(255,255,255,.12);color:#fff;font-size:var(--fs-small);line-height:1.5}
+.platnote[hidden]{display:none}
 
 /* ---------- Indeling ---------- */
 .dgrid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:var(--gap);align-items:start;padding-block:var(--gap) clamp(56px,8vw,96px)}

@@ -1,10 +1,6 @@
 // Live feed voor de website: echte, actuele advertenties (met hun eigen foto) van Marktplaats, Vinted en eBay.
 // Wordt elke paar minuten ververst in de achtergrond, bezoekers krijgen altijd direct de cache.
-var scrapers = {
-  marktplaats: require('./scrapers/marktplaats'),
-  vinted: require('./scrapers/vinted'),
-  ebay: require('./scrapers/ebay')
-};
+var scrapers = require('./platforms').sources('feed');
 
 // Populaire flip-categorieën. Per ronde pakken we er een paar, zodat de feed blijft wisselen.
 // stats: true = één duidelijk product, dus een mediaan vraagprijs zegt iets. Bij merken en brede
@@ -33,26 +29,6 @@ var STATS_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 var cache = { items: [], updatedAt: null, checked: 0, stats: {} };
 var round = 0;
 var busy = false;
-
-// Per platform bijhouden of de laatste ronde lukte. Zo zie je van buitenaf (/api/status) of een
-// platform ons blokkeert, zonder in de logs te hoeven kijken.
-var health = {};
-function note(p, count, error) {
-  var h = health[p] || (health[p] = { ok: null, at: null, items: 0, error: null, lastOkAt: null, failsInARow: 0 });
-  h.at = new Date().toISOString();
-  if (error) {
-    h.ok = false; h.error = String(error).slice(0, 80); h.failsInARow++;
-  } else {
-    h.ok = true; h.items = count; h.error = null; h.lastOkAt = h.at; h.failsInARow = 0;
-  }
-}
-function status() {
-  var out = {};
-  Object.keys(scrapers).forEach(function (p) {
-    out[p] = Object.assign({ ok: null, at: null, items: 0, error: null, lastOkAt: null, failsInARow: 0 }, health[p]);
-  });
-  return out;
-}
 
 // Strenger dan de alerts: de homepage moet alleen kloppende, complete producten laten zien.
 // Deze lijst geldt alleen hier, de meldingen van gebruikers worden er niet strenger van.
@@ -112,14 +88,12 @@ async function refresh() {
     var fresh = [];
     var checked = 0;
     var pricePool = {};
-    var roundCount = {}, roundError = {};
     for (var j = 0; j < picked.length; j++) {
       var q = picked[j];
       for (var p in scrapers) {
         try {
           var items = await scrapers[p].search(q);
           checked += items.length;
-          roundCount[p] = (roundCount[p] || 0) + items.length;
           // Prijzen van alle kloppende advertenties bewaren, voor een eerlijke 'gemiddelde vraagprijs' (alleen bij één duidelijk product)
           if (q.stats) items.forEach(function (it) { if (matches(it, q)) (pricePool[q.query] = pricePool[q.query] || []).push(it.price); });
           items
@@ -128,16 +102,11 @@ async function refresh() {
             .slice(0, 4)
             .forEach(function (it) { fresh.push(clean(it, q)); });
         } catch (e) {
-          roundError[p] = e.message;
-          console.error('[livefeed] ' + p + ' "' + q.query + '": ' + e.message);
+          // Overgeslagen = platform op pauze of (eBay) nog niet aan de beurt, dat is geen fout
+          if (!e.skipped) console.error('[livefeed] ' + p + ' "' + q.query + '": ' + e.message);
         }
       }
     }
-    // Eén geslaagde zoekterm is genoeg om te weten dat het platform bereikbaar is
-    Object.keys(scrapers).forEach(function (pl) {
-      if (roundCount[pl] != null) note(pl, roundCount[pl]);
-      else if (roundError[pl]) note(pl, 0, roundError[pl]);
-    });
     Object.keys(pricePool).forEach(function (k) {
       var arr = pricePool[k].slice().sort(function (a, b) { return a - b; });
       if (arr.length >= 8) cache.stats[k] = { median: arr[Math.floor(arr.length / 2)], n: arr.length, at: Date.now() };
@@ -174,4 +143,4 @@ function start() {
   setInterval(refresh, REFRESH_MS);
 }
 
-module.exports = { start: start, get: get, refresh: refresh, status: status, matches: matches, QUERIES: QUERIES, scrapers: scrapers };
+module.exports = { start: start, get: get, refresh: refresh, matches: matches, QUERIES: QUERIES, scrapers: scrapers };

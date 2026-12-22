@@ -6,16 +6,27 @@ Dit vervangt de oude map `docs/agent-work`. Wat daar als bevinding stond en nu i
 
 ## Eerst doen
 
-### 1. Deze update live zetten
-Alles in deze ronde (nieuwe site, nieuw dashboard, betrouwbare meldingen, betaalwebhook) staat in de repo maar nog niet online. Stappen in [LIVE-ZETTEN.md](LIVE-ZETTEN.md). Let daar vooral op `SITE_URL`.
+### 1. Vinted blokkeert de server
+Gemeten op 22 december via `/api/status`: Vinted geeft de server `HTTP 403`. Dezelfde code werkt vanaf een ander adres wel, dus het ligt aan het adres van Railway, niet aan de scraper. Klanten met een Vinted zoekopdracht krijgen daar nu niets van.
 
-### 2. Vinted controleren
-Op 22 december kwamen er via de live feed 0 advertenties van Vinted binnen (wel 16 van Marktplaats en 20 van eBay). Dat kan toeval zijn, of Vinted blokkeert de server. Kijk na het live zetten in `/stats` (regel "Mislukte verzoeken") en in de logs van Railway. Blokkeert Vinted, dan moet `src/scrapers/vinted.js` worden aangepast.
+Wat er nu gebeurt: de server stopt met doorvragen zodra Vinted blokkeert en probeert het hooguit elk half uur opnieuw (`src/scrapers/guard.js`). Blijven doorvragen maakt zo'n blokkade alleen langer. De beheerder krijgt een Telegram bericht als een platform een half uur plat ligt en als het weer werkt, en het dashboard zegt het eerlijk tegen de klant.
+
+Komt Vinted niet vanzelf terug, dan zijn er drie keuzes:
+- De server via een ander uitgaand adres laten bellen (een betaalde proxy, of een andere hoster). Dat kost geld en is geen garantie.
+- Vinted tijdelijk van de site halen tot het werkt, zodat de belofte klopt.
+- Het zo laten en af en toe op `/api/status` kijken.
+
+### 2. eBay: hogere daglimiet aanvragen
+eBay staat een app standaard 5.000 zoekverzoeken per dag toe. Elke 30 seconden per zoekterm is 2.880 per dag, dus met twee zoektermen was de limiet halverwege de dag al op en gaf eBay de rest van de dag `HTTP 429`.
+
+Wat er nu gebeurt: de server verdeelt 4.500 verzoeken per dag eerlijk over alle zoektermen. Met één term is dat nog steeds elke 30 seconden. Met tien termen komt elke term ongeveer elke 3,5 minuut aan de beurt. `/stats` laat het tempo zien, en op de site staat dat we op eBay minder vaak checken.
+
+Wil je eBay sneller: vraag bij eBay een hogere limiet aan (developer.ebay.com, je app, "Application Growth Check"). Krijg je die, zet dan in Railway `EBAY_DAILY_CALLS` op iets onder de nieuwe limiet.
 
 ### 3. Voorwaarden nalezen
 De tekst op `/voorwaarden` is herschreven. Twee dingen zijn inhoudelijk anders dan voorheen:
 - Klachten gaan via de Telegram bot (er stond "mail ons", maar er staat nergens een mailadres op de site).
-- Bij privacy staat nu dat we een inlogcookie gebruiken en onthouden via welke link iemand binnenkwam.
+- Bij privacy staat nu dat we een inlogcookie gebruiken, onthouden via welke link iemand binnenkwam en bezoeken anoniem tellen (Cloudflare Web Analytics, zonder cookies).
 
 Lees dit zelf na of laat het nalezen. Het is geen juridisch advies.
 

@@ -1,6 +1,7 @@
 // Lokale preview van de site en het dashboard, zonder database, Stripe of Telegram.
 //   node scripts/preview.js            daarna http://localhost:4010
 //   /__preview?state=uit|geen|proef|actief|pauze|fout   wisselt de nep-gebruiker van het dashboard
+//   /__preview?down=vinted,ebay   doet alsof die platforms eruit liggen (leeg = alles werkt)
 // Advertenties komen van de echte site (PREVIEW_FEED=bestand.json gebruikt een lokale kopie).
 var fs = require('fs');
 var path = require('path');
@@ -26,7 +27,16 @@ var searches = [
 app.get('/__og', function (req, res) { res.sendFile(path.join(__dirname, 'og.html')); });
 app.get('/__preview', function (req, res) {
   if (req.query.state) mode = String(req.query.state);
+  if (req.query.down != null) down = String(req.query.down).split(',').filter(Boolean);
   res.redirect('/dashboard');
+});
+var down = [];
+app.get('/api/status', function (req, res) {
+  var out = {};
+  ['marktplaats', 'vinted', 'ebay'].forEach(function (p) {
+    out[p] = down.indexOf(p) === -1 ? { ok: true, paused: false } : { ok: false, paused: true, downSince: new Date(Date.now() - 3600000).toISOString(), error: 'HTTP 403' };
+  });
+  res.json({ platforms: out });
 });
 
 function me() {
