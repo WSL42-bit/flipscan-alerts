@@ -1,8 +1,14 @@
-Apercu Mono Pro (Colophon) webfonts hier neerzetten, met precies deze namen:
-ApercuMonoPro-Light.woff2   (300)
-ApercuMonoPro-Regular.woff2 (400)
-ApercuMonoPro-Medium.woff2  (500)
-ApercuMonoPro-Bold.woff2    (700)
-Koop de WEB licentie op myfonts.com (Apercu Mono Pro, Regular/Medium/Bold, eventueel Light).
-Zolang de bestanden er niet staan gebruikt de site automatisch Geist Mono.
-Daarna: railway up --service flipscan-alerts --detach
+Lettertypes van de site
+
+Standaard (zit erbij, vrij te gebruiken, licentie in OFL-Geist.txt):
+  GeistMono.woff2   koppen, labels, cijfers
+  Geist.woff2       lopende tekst
+
+Optioneel: Apercu Mono Pro (Colophon), het merklettertype. Daar is een betaalde WEB licentie voor nodig
+(myfonts.com, Regular en Medium, eventueel Light en Bold). Zet de bestanden hier neer met precies deze namen:
+  ApercuMonoPro-Light.woff2    (300)
+  ApercuMonoPro-Regular.woff2  (400)
+  ApercuMonoPro-Medium.woff2   (500)
+  ApercuMonoPro-Bold.woff2     (700)
+Staat ApercuMonoPro-Medium.woff2 er, dan laadt de site vanzelf assets/apercu.css en vervangt Apercu de Geist Mono.
+Staan ze er niet, dan verandert er niks. Daarna opnieuw live zetten (zie docs/LIVE-ZETTEN.md).

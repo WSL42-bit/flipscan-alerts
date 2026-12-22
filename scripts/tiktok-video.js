@@ -2,8 +2,8 @@
 // Gebruik: node scripts/tiktok-video.js [uitmap]  -> schrijft video.mp4 + caption.txt
 var fs = require('fs');
 var path = require('path');
-var livefeed = require('../livefeed');
-var video = require('../video');
+var livefeed = require('../src/livefeed');
+var video = require('../src/video');
 
 (async function () {
   var outDir = process.argv[2] || process.cwd();

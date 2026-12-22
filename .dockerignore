@@ -1,5 +1,12 @@
 node_modules
-_nieuw
-_update.zip
-netlify-site
+.git
+.github
 .env
+.env.*
+!.env.example
+test
+docs
+*.md
+scripts/test-db.sh
+npm-debug.log
+.DS_Store

@@ -1,4 +1,11 @@
+// Alle verkeer naar Telegram. call() gooit nooit: bij een fout komt { ok: false } terug (met error_code als Telegram die gaf).
+var crypto = require('crypto');
 var API = function () { return 'https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN; };
+
+// Geheim waarmee Telegram zich bij onze webhook bekendmaakt, afgeleid van het bot token. Zonder token: geen geheim.
+function webhookSecret(token) {
+  return token ? crypto.createHash('sha256').update(String(token)).digest('hex').slice(0, 32) : null;
+}
 
 async function call(method, body) {
   try {
@@ -33,7 +40,7 @@ async function sendListing(chatId, item, query) {
   if (item.image) {
     var r = await call('sendPhoto', { chat_id: chatId, photo: item.image, caption: caption, parse_mode: 'HTML', reply_markup: markup });
     if (r.ok) return r;
-    // Rate-limited or ambiguous photo delivery must not immediately retry as text.
+    // Te druk (429), storing of onduidelijk: niet meteen nog een keer als tekst proberen, de worker probeert later opnieuw
     if (!r.error_code || r.error_code === 429 || r.error_code >= 500) return r;
   }
   return call('sendMessage', { chat_id: chatId, text: caption, parse_mode: 'HTML', reply_markup: markup, disable_web_page_preview: true });
@@ -45,4 +52,4 @@ function sendMessage(chatId, text, extra) {
   return call('sendMessage', body);
 }
 
-module.exports = { call: call, sendListing: sendListing, sendMessage: sendMessage, esc: esc };
+module.exports = { call: call, sendListing: sendListing, sendMessage: sendMessage, esc: esc, webhookSecret: webhookSecret };

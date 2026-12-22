@@ -1,0 +1,127 @@
+/* FlipScan: hoe het werkt, prijzen, academy, artikelen, voorwaarden en 404. */
+
+/* ---------- Paginakop ---------- */
+.page-hero{position:relative;padding-block:clamp(48px,7vw,104px) clamp(48px,6vw,88px);overflow:hidden}
+.page-hero .wrap{display:grid;gap:22px;position:relative}
+.page-hero h1{font-size:clamp(2.2rem,1.3rem + 3.6vw,4.25rem);max-width:19ch}
+.page-hero .bell-mark{right:-5%;top:-34%;width:min(580px,62vw);aspect-ratio:1;opacity:.07}
+.narrow{max-width:860px}
+.lost{min-height:64vh;display:grid;align-items:center}
+
+/* ---------- Hoe het werkt: stappen met echte schermen ---------- */
+.flow{list-style:none;display:grid}
+.flow li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,400px);gap:24px clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,60px);border-top:1px solid var(--line-2)}
+.flow li:first-child{border-top:2px solid var(--ink)}
+.flow-n{align-self:start;font-size:clamp(3.2rem,2rem + 4.4vw,5.8rem);font-weight:500;line-height:.82;color:transparent;-webkit-text-stroke:1.5px var(--deep)}
+.flow-t{display:grid;gap:16px;justify-items:start}
+.flow-t h2{font-size:clamp(1.5rem,1.2rem + 1.5vw,2.3rem)}
+.flow-t p{color:var(--ink-2);max-width:50ch}
+.snip{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;font-size:.875rem}
+.snip small{font:500 .6875rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.snip small:first-child{margin-top:0}
+.snip.chat{background:var(--deep-3) var(--dots);border:0}
+.bub{justify-self:start;max-width:90%;background:var(--card);color:var(--ink);border-radius:14px 14px 14px 5px;padding:11px 14px;line-height:1.45}
+.bub.me{justify-self:end;background:var(--sky);border-radius:14px 14px 5px 14px;font-family:var(--f-mono)}
+.bub-btn{display:block;margin-top:12px;padding:9px;border-radius:9px;background:var(--sky-soft);color:var(--deep);font-weight:600;text-align:center}
+.pick-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r-sm);border:1.5px solid var(--line)}
+.pick-row.on{border-color:var(--deep);background:var(--sky-soft)}
+.pick-row span{display:grid;gap:2px}
+.pick-row small{margin:0;letter-spacing:0;text-transform:none;font-weight:400}
+.pick-row>b{font-size:1.25rem;font-weight:500}
+.pick-btn{margin-top:4px;padding:13px;border-radius:999px;background:var(--ink);color:#fff;font:500 .875rem var(--f-mono);text-align:center}
+.form-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.form-row span{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:var(--r-sm);border:1.5px solid var(--line);font:500 .875rem var(--f-mono)}
+.form-row.plats span.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.form-row i{font-style:normal;color:var(--muted)}
+@media(max-width:980px){
+  .flow li{grid-template-columns:72px minmax(0,1fr)}
+  .flow .snip{grid-column:2}
+}
+@media(max-width:560px){
+  .flow li{grid-template-columns:1fr;gap:16px}
+  .flow .snip{grid-column:1}
+}
+
+/* ---------- De melding ontleed ---------- */
+.anatomy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(36px,7vw,104px);align-items:center}
+.parts{list-style:none;display:grid;gap:14px;margin-top:30px}
+.parts li{display:flex;gap:14px;align-items:baseline;color:var(--on-deep)}
+.parts li b:not(.num){color:#fff;font-weight:600}
+.parts .num,.pin{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--cream);color:var(--ink);font-size:.75rem;font-weight:500;font-style:normal;line-height:1}
+.note-card{display:grid;background:var(--card);color:var(--ink);border-radius:20px 20px 20px 6px;padding-bottom:8px;font-size:.9375rem;line-height:1.45;margin-right:14px}
+.note-pic{position:relative;display:grid;place-items:center;aspect-ratio:16/11;border-radius:20px 20px 0 0;background:var(--sky-soft);margin-bottom:12px}
+.note-pic .bell{width:56px;height:56px;border-radius:16px;background:var(--deep)}
+.note-card p{position:relative;padding:1px 40px 1px 16px}
+.note-btn{position:relative;margin:12px 8px 0;padding:11px;border-radius:11px;background:var(--sky-soft);color:var(--deep);font-weight:600;text-align:center}
+.pin{position:absolute;right:-12px;top:50%;transform:translateY(-50%);box-shadow:0 0 0 3px var(--ink)}
+@media(max-width:860px){.anatomy{grid-template-columns:1fr}.note-card{max-width:380px}}
+
+/* ---------- Spelregels en commando's ---------- */
+.rules,.cmds{display:grid;border-top:2px solid var(--ink)}
+.rules{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,72px)}
+.rules div,.cmds div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-2)}
+.rules dt{font:500 .9375rem var(--f-mono);letter-spacing:-.03em}
+.rules dd,.cmds dd{color:var(--ink-2)}
+.cmds div{grid-template-columns:minmax(200px,.42fr) minmax(0,1fr)}
+.cmds dt{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);font-weight:500;color:var(--deep)}
+@media(max-width:860px){
+  .rules{grid-template-columns:1fr}
+  .rules div,.cmds div{grid-template-columns:1fr}
+}
+
+/* ---------- Prijzen ---------- */
+.pricing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(36px,7vw,112px);align-items:start}
+.included{display:grid;gap:24px}
+.included h2{font-size:clamp(1.55rem,1.2rem + 1.6vw,2.4rem)}
+.included .check{font-size:1.0625rem}
+.plans{display:grid;gap:14px}
+.plan{display:grid;gap:12px;padding:clamp(22px,2.6vw,30px);border-radius:var(--r-lg);border:1.5px solid var(--line-2);background:var(--card);color:var(--ink);text-decoration:none;transition:transform .25s var(--ease),border-color .25s var(--ease)}
+.plan:hover{transform:translateY(-3px);border-color:var(--ink)}
+.plan.best{background:var(--deep) var(--dots);border-color:var(--deep);color:#fff;--focus:var(--cream)}
+.plan-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+.plan-top b{font:500 1rem var(--f-mono);letter-spacing:-.03em}
+.plan-top em{font:normal 500 .6875rem var(--f-mono);padding:6px 10px;border-radius:999px;background:var(--sky-soft);color:var(--deep)}
+.plan.best .plan-top em{background:var(--cream);color:var(--ink)}
+.amount{font-size:clamp(2.8rem,2rem + 3vw,4.1rem);font-weight:500;line-height:1;letter-spacing:-.06em}
+.amount small{font-size:1rem;letter-spacing:-.02em;margin-left:8px;opacity:.75}
+.amount s{font-size:1.1rem;opacity:.6}
+.plan-sub{font-size:.9375rem;line-height:1.5;opacity:.92}
+.plan .btn{margin-top:8px;pointer-events:none}
+.plan:hover .btn.sky{background:#fff;border-color:#fff}
+.plan:hover .btn.line{background:var(--ink);color:#fff}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(36px,7vw,112px);align-items:center}
+.receipt{display:grid;gap:16px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:clamp(22px,2.6vw,32px)}
+.receipt dl{display:grid}
+.receipt dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line-2)}
+.receipt dd{font-weight:500;white-space:nowrap}
+.receipt .total{border-bottom:0;border-top:2px solid var(--ink);margin-top:-1px;padding-top:16px;font-weight:600}
+.receipt .total dd{font-size:1.75rem;letter-spacing:-.05em;color:var(--deep)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,6vw,96px);align-items:start}
+.faq-grid .head{position:sticky;top:104px;margin:0}
+@media(max-width:900px){
+  .pricing,.sum,.faq-grid{grid-template-columns:1fr}
+  .faq-grid .head{position:static}
+}
+
+/* ---------- Artikelen en voorwaarden ---------- */
+.crumb{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 .8125rem var(--f-mono);color:var(--sky)}
+.crumb a{color:#fff;text-underline-offset:4px}
+.crumb span::before{content:"/";margin-right:14px;opacity:.5}
+.prose{padding-block:clamp(40px,6vw,76px);font-size:1.0625rem;line-height:1.7}
+.prose h2{display:flex;gap:14px;align-items:baseline;font-size:clamp(1.35rem,1.15rem + .9vw,1.9rem);margin:2.1em 0 .6em}
+.prose h2:first-child{margin-top:0}
+.prose h2 .num{display:inline-grid;place-items:center;flex:none;min-width:30px;height:30px;border-radius:999px;border:1.5px solid var(--deep);color:var(--deep);font-size:.8125rem;letter-spacing:0;transform:translateY(-4px)}
+.prose p{margin-bottom:1em;color:var(--ink-2);max-width:68ch}
+.prose ul{list-style:none;display:grid;gap:10px;margin-bottom:1.2em;max-width:68ch}
+.prose li{position:relative;padding-left:26px;color:var(--ink-2)}
+.prose li::before{content:"";position:absolute;left:2px;top:.78em;width:11px;height:2px;background:var(--deep)}
+.prose li b{color:var(--ink)}
+.prose a:not(.btn){color:var(--deep);font-weight:500;text-underline-offset:3px}
+.prose .tip{background:var(--cream);color:var(--ink);border-radius:var(--r);padding:18px 22px;margin-block:1.4em}
+.tip b{display:block;font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--deep);margin-bottom:6px}
+.prose .actions{margin-top:40px}
+.next{display:grid;gap:8px;padding-top:26px;margin-bottom:var(--sec);border-top:2px solid var(--ink);text-decoration:none;transition:color .2s}
+.next small{font:500 var(--fs-label) var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.next b{font:500 clamp(1.3rem,1.1rem + 1vw,1.9rem)/1.15 var(--f-mono);letter-spacing:-.04em}
+.next:hover b{color:var(--deep)}
+.legal-text{font-size:1rem}

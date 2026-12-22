@@ -12,4 +12,7 @@ var PLANS = {
 var TRIAL_DAYS = 2;
 var ALL_PLATFORMS = ['marktplaats', 'vinted', 'ebay'];
 
-module.exports = { TIERS: TIERS, PLANS: PLANS, TRIAL_DAYS: TRIAL_DAYS, ALL_PLATFORMS: ALL_PLATFORMS };
+// Grenzen per zoekopdracht, ook zichtbaar voor het dashboard via /api/me
+var LIMITS = { searches: TIERS.pro.maxSearches, terms: 15, exclude: 20 };
+
+module.exports = { TIERS: TIERS, PLANS: PLANS, TRIAL_DAYS: TRIAL_DAYS, ALL_PLATFORMS: ALL_PLATFORMS, LIMITS: LIMITS };
