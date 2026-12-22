@@ -29,7 +29,7 @@ src/
   app.js              bouwt de Express app (beveiligingsheaders, routes, foutafhandeling)
   routes/
     pages.js          site, dashboard, sitemap, robots, inloggen en uitloggen, /health
-    api.js            /api/me, /api/searches, /api/pause, /api/checkout, /api/portal, /api/live-feed, /api/founder
+    api.js            /api/me, /api/searches, /api/pause, /api/checkout, /api/portal, /api/live-feed, /api/status, /api/founder
     bot.js            /tg/webhook: commando's van de Telegram bot
     stripe.js         /stripe/webhook: betalingen verwerken
     util.js           kleine hulpjes voor de routes

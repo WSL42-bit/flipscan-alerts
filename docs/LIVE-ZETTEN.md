@@ -12,7 +12,7 @@ bezoeker -> flipscanalerts.nl (Cloudflare Worker "flipscan-alerts")
 
 - **Railway**: project `75516097-a3f3-46a8-ac8b-a88068bcd18b`, service `flipscan-alerts`, database `Postgres-KP-2`. Bouwt met de `Dockerfile` (Node, ffmpeg en Chromium voor de dagelijkse video).
 - **Cloudflare**: de Worker stuurt alles door naar Railway, zet www om naar het hoofddomein en bewaart `/assets` en `/img` een dag aan de rand. De code van die Worker staat **alleen in Cloudflare**, niet in deze repo.
-- **GitHub**: `WSL42-bit/flipscan-alerts`. Een push zet niets live, tenzij je in Railway zelf auto-deploy aan een branch koppelt.
+- **GitHub**: `WSL42-bit/flipscan-alerts`. Railway is gekoppeld aan de branch `main`: elke merge of push naar `main` wordt automatisch gebouwd en live gezet (meestal binnen twee minuten). Andere branches doen niets.
 
 ## Stappen
 
@@ -39,7 +39,9 @@ bezoeker -> flipscanalerts.nl (Cloudflare Worker "flipscan-alerts")
    | `SESSION_SECRET` | gezet, lang en willekeurig |
    | `STRIPE_WEBHOOK_SECRET` | gezet |
 
-4. Live zetten:
+4. Live zetten: merge je werk naar `main` op GitHub (via een pull request). Railway bouwt en start de nieuwe versie dan zelf. Op GitHub zie je bij de commit een vinkje zodra het gelukt is. Mislukt het bouwen, dan blijft de vorige versie gewoon draaien.
+
+   Het kan ook met de hand vanaf je computer, maar dat is niet nodig:
    ```bash
    railway up --service flipscan-alerts --detach
    ```
@@ -50,6 +52,7 @@ bezoeker -> flipscanalerts.nl (Cloudflare Worker "flipscan-alerts")
 ## Controleren na het live zetten
 
 - https://flipscanalerts.nl/health geeft `{"ok":true}`.
+- https://flipscanalerts.nl/api/status laat per platform zien of de laatste ronde lukte (`ok`, en anders de fout). Wordt elke 4 minuten ververst.
 - https://flipscanalerts.nl/robots.txt noemt `https://flipscanalerts.nl/sitemap.xml` (niet het Railway adres).
 - Homepage: de console typt, er staan echte advertenties, geen lege vakken.
 - Stuur `/login` naar de bot, open het dashboard, maak een zoekopdracht en zet hem uit en aan.
@@ -60,7 +63,7 @@ Ziet de site er na een update nog oud uit, dan heeft Cloudflare de oude bestande
 
 ## Terugdraaien
 
-In Railway: Deployments, kies de vorige geslaagde versie, Redeploy. De database hoeft niet terug: nieuwe kolommen storen oude code niet.
+Twee manieren. Op GitHub: draai de merge terug (Revert op de pull request, en die revert mergen), Railway zet de vorige versie dan zelf weer live. Of in Railway: Deployments, kies de vorige geslaagde versie, Redeploy. De database hoeft niet terug: nieuwe kolommen storen oude code niet.
 
 ## Valkuilen
 

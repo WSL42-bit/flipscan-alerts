@@ -66,7 +66,7 @@ test('health, security headers on every kind of response, no framework banner', 
       assert.equal(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin', p);
       assert.equal(res.headers.get('x-frame-options'), 'DENY', p);
       const csp = res.headers.get('content-security-policy');
-      for (const part of ["default-src 'self'", "script-src 'self'", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "img-src 'self' https: data:"]) assert.ok(csp.includes(part), p + ' mist ' + part);
+      for (const part of ["default-src 'self'", "script-src 'self' https://static.cloudflareinsights.com;", "connect-src 'self' https://cloudflareinsights.com;", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "img-src 'self' https: data:"]) assert.ok(csp.includes(part), p + ' mist ' + part);
       assert.equal(res.headers.get('x-powered-by'), null, p);
     }
   });
@@ -155,6 +155,10 @@ test('live feed and founder are public, cached for a minute and keep their shape
     const founder = await get('/api/founder');
     assert.equal(founder.headers.get('cache-control'), 'public, max-age=60');
     assert.deepEqual(await founder.json(), { left: 0, total: 100 });
+    const status = await get('/api/status');
+    assert.equal(status.status, 200);
+    assert.equal(status.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(Object.keys(await status.json()), ['platforms']);
   });
 });
 

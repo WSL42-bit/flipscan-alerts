@@ -1,4 +1,4 @@
-// API voor het dashboard en de site. Alles onder /api/, ingelogd via de sessiecookie (behalve live-feed en founder).
+// API voor het dashboard en de site. Alles onder /api/, ingelogd via de sessiecookie (behalve live-feed, status en founder).
 var express = require('express');
 var searches = require('../searches');
 var wrap = require('./util').wrap;
@@ -111,6 +111,12 @@ module.exports = function (ctx) {
     });
     res.set('Cache-Control', 'public, max-age=60');
     res.json({ updatedAt: c.updatedAt, checked: c.checked, items: items });
+  });
+
+  // Bereikbaarheid per platform, gemeten in de laatste ronde van de live feed (elke 4 minuten)
+  router.get('/api/status', function (req, res) {
+    res.set('Cache-Control', 'no-store');
+    res.json({ platforms: ctx.livefeed.status ? ctx.livefeed.status() : {} });
   });
 
   // Founder plekken. left is 0 zolang FOUNDER_ENABLED niet op 1 staat.

@@ -2,8 +2,10 @@
 // zodat tests een nep-versie kunnen meegeven. Hier start niets: geen database, geen timers, geen poort.
 var express = require('express');
 
-var CSP = "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; " +
-  "connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+// Het enige van buiten: het meetscript dat Cloudflare zelf aan elke pagina toevoegt (Web Analytics, zonder cookies)
+var CSP = "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; " +
+  "script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; " +
+  "font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 
 function createApp(deps) {
   deps = deps || {};
