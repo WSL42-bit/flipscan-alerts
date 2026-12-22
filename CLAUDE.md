@@ -23,7 +23,7 @@ Telegram-meldingen van nieuwe advertenties op Marktplaats, Vinted en eBay. Websi
 ## Stack en hosting
 - Node/Express backend op Railway: project 75516097-a3f3-46a8-ac8b-a88068bcd18b, service `flipscan-alerts`, database `Postgres-KP-2`. Origin: https://flipscan-alerts-production.up.railway.app
 - Domein https://flipscanalerts.nl via Cloudflare Worker `flipscan-alerts` die alles naar Railway proxyt (www gaat naar apex, /assets en /img 1 dag edge cache, CSS/JS hebben ?v=hash). De code van die Worker staat alleen in Cloudflare.
-- Deploy: `railway up --service flipscan-alerts --detach` (of via GitHub auto-deploy als die is gekoppeld). Een push naar GitHub zet niets live.
+- Deploy: Railway rolt automatisch uit vanaf `main` op GitHub. Mergen of pushen naar `main` zet het dus binnen een paar minuten live. Een andere branch pushen doet niets. `railway up --service flipscan-alerts --detach` kan ook, maar is niet nodig.
 - GitHub: `WSL42-bit/flipscan-alerts` (openbaar).
 - Telegram bot @FlipScanAlertsBot, dealskanaal @FlipScanDeals (bot is admin). Beheerder: @WSR21 (env ADMIN_USERNAME).
 - Stripe: weekprijs €4,99 (STRIPE_PRICE_WEEKLY), maandprijs €14,99 (STRIPE_PRICE_MONTHLY), proef 2 dagen. Founder prijs €9,99 bestaat (lookup_key flipscan_founder_month) maar staat UIT tot FOUNDER_ENABLED=1.
@@ -49,7 +49,7 @@ Telegram-meldingen van nieuwe advertenties op Marktplaats, Vinted en eBay. Websi
 - `public/assets/`: `site.css` (overal), `home.css`, `pages.css`, `dashboard.css`, `site.js`, `live.js`, `home.js`, `dashboard.js`, lettertypes in `fonts/`.
 
 ## Regels voor code
-- Geen scripts in de html zelf (CSP staat alleen `/assets` toe). Geen externe lettertypes of scripts.
+- Geen scripts in de html zelf (CSP staat alleen `/assets` toe). Geen externe lettertypes of scripts. Enige uitzondering in de CSP: het meetscript dat Cloudflare zelf aan elke pagina toevoegt (Web Analytics, zonder cookies).
 - Bestanden onder de 500 regels, gesplitst per taak. Commentaar in het Nederlands, kort.
 - Wijzig je iets aan zoeken, meldingen of betalen: test erbij, en `npm run test:db` moet groen zijn.
 - Wijzig je de site: bekijk hem op 375, 768 en 1440 breed en loop de bediening echt door.
