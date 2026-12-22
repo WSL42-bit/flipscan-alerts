@@ -8,28 +8,58 @@ Telegram-meldingen van nieuwe advertenties op Marktplaats, Vinted en eBay. Websi
 - Claims op de site moeten kloppen: we checken elke 30 sec, melding "binnen een minuut", geen garanties die we niet meten.
 - Nooit geheimen (Stripe, Telegram token, eBay keys) in code of commits. Die staan in Railway variables.
 - Werk maar in één sessie tegelijk aan deze repo, anders overschrijven sessies elkaars werk.
+- Op de site staan geen naam, mailadres of plaats. Contact loopt via de Telegram bot.
+- Geen verzonnen reviews, cijfers of resultaten. Advertenties op de site zijn echt (uit /api/live-feed).
+
+## Waar staat wat
+| Onderwerp | Bestand |
+| --- | --- |
+| Opbouw van de server, database, betalen, inloggen | `docs/ARCHITECTUUR.md` |
+| Ontwerp, kleuren, lettertypes, bestanden van de site | `docs/DESIGN.md` |
+| Live zetten, controleren, terugdraaien, valkuilen | `docs/LIVE-ZETTEN.md` |
+| Wat nog open staat en wat is opgelost | `docs/OPEN-PUNTEN.md` |
+| Contentplan en videoscripts | Claude Docs: "FlipScan groeiplan: content en scripts" en "FlipScan: 7 videoconcepten met echte deals" |
 
 ## Stack en hosting
 - Node/Express backend op Railway: project 75516097-a3f3-46a8-ac8b-a88068bcd18b, service `flipscan-alerts`, database `Postgres-KP-2`. Origin: https://flipscan-alerts-production.up.railway.app
-- Domein https://flipscanalerts.nl via Cloudflare Worker `flipscan-alerts` die alles naar Railway proxyt (www gaat naar apex, /assets en /img 1 dag edge cache, CSS/JS hebben ?v=hash).
-- Deploy: `railway up --service flipscan-alerts --detach` (of via GitHub auto-deploy als die is gekoppeld).
+- Domein https://flipscanalerts.nl via Cloudflare Worker `flipscan-alerts` die alles naar Railway proxyt (www gaat naar apex, /assets en /img 1 dag edge cache, CSS/JS hebben ?v=hash). De code van die Worker staat alleen in Cloudflare.
+- Deploy: `railway up --service flipscan-alerts --detach` (of via GitHub auto-deploy als die is gekoppeld). Een push naar GitHub zet niets live.
+- GitHub: `WSL42-bit/flipscan-alerts` (openbaar).
 - Telegram bot @FlipScanAlertsBot, dealskanaal @FlipScanDeals (bot is admin). Beheerder: @WSR21 (env ADMIN_USERNAME).
 - Stripe: weekprijs €4,99 (STRIPE_PRICE_WEEKLY), maandprijs €14,99 (STRIPE_PRICE_MONTHLY), proef 2 dagen. Founder prijs €9,99 bestaat (lookup_key flipscan_founder_month) maar staat UIT tot FOUNDER_ENABLED=1.
 
-## Belangrijkste bestanden
-- `index.js`: routes, Stripe webhook, Telegram bot (/start /login /zoekopdrachten /pauze /hervat, admin: /admin /stats /video)
-- `worker.js`: checkt zoekopdrachten (tot 15 termen, interval 30/60/90 sec naar aantal termen; filters staat, afstand (MP), levering, vaste prijs, stille uren), rommelfilter (hoesjes, onderdelen, defect, ruil) en versheidsfilter (plaatsing < 90 min als het platform dat meegeeft)
-- `scrapers/`: marktplaats (lrp api, geen Topadvertenties/Admarkt), vinted (svc-catalogue + token, geen promoted), ebay (Browse API, alleen EU, geen "for parts")
-- `livefeed.js`: echte deals voor de site via /api/live-feed + mediaan vraagprijs per zoekterm (stats)
-- `growth.js`: dagrapport 09:00 + /stats, dealskanaal (elke 40 min 08:00 tot 23:00), referral en founder logica (referral/founder checkout bewust nog NIET gekoppeld, zie docs/agent-work)
-- `video.js`: dagelijkse deal-video 1080x1920 (~13 sec, hook, snelle cuts) met echte advertentiefoto's, om 08:30 naar de beheerder, of /video
-- `render.js` + `public/`: site (home, hoe-het-werkt, prijzen, academy, voorwaarden, dashboard)
-- `docs/agent-work/`: openstaande betrouwbaarheids- en betaalbevindingen van een eerdere sessie
+## Commando's
+- `npm run preview`: site en dashboard bekijken op http://localhost:4010, zonder database. Dashboard toestanden via `/__preview?state=uit|geen|proef|actief|pauze|fout`.
+- `npm test`: tests zonder database.
+- `npm run test:db`: alle tests, met een tijdelijke echte PostgreSQL. Draai deze voor elke deploy.
+- `DISABLE_JOBS=1 node --env-file=.env index.js`: de echte server lokaal, zonder scrapers en meldingen.
 
-## Status (29 okt 2026)
-- Live: site, abonnementen, meldingen met filters, live deals, /stats, dealskanaal.
-- Nog live te zetten na laatste wijzigingen: video.js + ffmpeg in Dockerfile.
-- Open: referral beloning alleen bij echte betaalde invoice, founder plekken concurrency-safe, webhook idempotent (zie docs/agent-work/reliability/CHECKPOINT.md).
+## Belangrijkste bestanden
+- `index.js`: alleen opstarten (database, server, Telegram webhook, achtergrondtaken). Laden start niets, dat doet alleen `node index.js`.
+- `src/app.js`: bouwt de Express app. `src/routes/`: `pages.js` (site, login), `api.js` (dashboard API, checkout, live-feed), `bot.js` (Telegram: /start /login /zoekopdrachten /pauze /hervat, admin: /admin /stats /video), `stripe.js` (webhook).
+- `src/searches.js`: zoekopdrachten controleren en opslaan (tot 25 zoekopdrachten, 15 termen, 20 uitsluitwoorden; limieten in `src/config.js`).
+- `src/worker.js`: checkt zoekopdrachten (interval 30/60/90 sec naar aantal termen) en levert meldingen af via een wachtrij in `alert_seen` (opnieuw proberen bij fouten, tot 6 keer of een uur).
+- `src/matching.js`: past een advertentie? Alle woorden in de titel, uitsluitwoorden, rommelfilter (hoesjes, onderdelen, defect, ruil), versheid (plaatsing < 90 min als het platform dat meegeeft), staat, levering, vaste prijs, stille uren.
+- `src/scrapers/`: marktplaats (lrp api, geen Topadvertenties/Admarkt), vinted (svc-catalogue + token, geen promoted), ebay (Browse API, alleen EU, geen "for parts").
+- `src/livefeed.js`: echte deals voor de site via /api/live-feed + mediaan vraagprijs per zoekterm.
+- `src/growth.js`: dagrapport 09:00 + /stats, bronmeting, planner voor het dealskanaal (`src/channel.js`, elke 40 min 08:00 tot 23:00). Founder en referral logica staat erin maar is bewust NIET gekoppeld aan de checkout.
+- `src/metrics.js`: meet checks en levertijd van het laatste uur, te zien in /stats.
+- `src/video.js`: dagelijkse deal-video 1080x1920 met echte advertentiefoto's, om 08:30 naar de beheerder, of /video.
+- `src/render.js` + `public/`: site (home, hoe-het-werkt, prijzen, academy, voorwaarden, dashboard). Geen bouwstap. Nieuwe pagina = html in `public/` + regel in `PAGES` in `src/render.js`.
+- `public/assets/`: `site.css` (overal), `home.css`, `pages.css`, `dashboard.css`, `site.js`, `live.js`, `home.js`, `dashboard.js`, lettertypes in `fonts/`.
+
+## Regels voor code
+- Geen scripts in de html zelf (CSP staat alleen `/assets` toe). Geen externe lettertypes of scripts.
+- Bestanden onder de 500 regels, gesplitst per taak. Commentaar in het Nederlands, kort.
+- Wijzig je iets aan zoeken, meldingen of betalen: test erbij, en `npm run test:db` moet groen zijn.
+- Wijzig je de site: bekijk hem op 375, 768 en 1440 breed en loop de bediening echt door.
+- `db.init()` mag alleen toevoegen (tabellen, kolommen), nooit iets weggooien.
+
+## Status (22 dec 2026)
+- Live (versie van eind oktober): site, abonnementen, meldingen met filters, live deals, /stats, dealskanaal.
+- Klaar in de repo, nog NIET live: nieuwe site en dashboard, opgeschoonde server in `src/`, betrouwbare wachtrij voor meldingen, idempotente Stripe webhook, beveiligingsheaders, meting in /stats, video.js + ffmpeg in Dockerfile. Zie `docs/LIVE-ZETTEN.md`.
+- Bewust uit: founder prijs en referral beloning (zie `docs/OPEN-PUNTEN.md` punt 4 en 5). FOUNDER_ENABLED niet op 1 zetten.
+- Nakijken: Vinted gaf op 22 dec 0 advertenties in de live feed.
 
 ## Marketing (doel: 100 betalende abonnees)
 - Focus: TikTok en Instagram Reels. Dagelijkse automatische deal-video + 2x per week eigen flip-content met gezicht.

@@ -1,62 +1,74 @@
 # FlipScan Alerts
 
-Website + Telegram bot die nieuwe advertenties op Marktplaats, Vinted en eBay doorstuurt.
-Losse service, raakt de FlipScan app niet. Draait op Railway met Postgres.
+Telegram meldingen van nieuwe advertenties op Marktplaats, Vinted en eBay. Met een website voor het abonnement en een dashboard voor de zoekopdrachten.
 
-## 1. Bot aanmaken (2 min)
-Telegram → @BotFather → `/newbot` → naam `FlipScan Alerts` → username bijv. `FlipScanAlertsBot`. Token bewaren.
+- Site: https://flipscanalerts.nl
+- Bot: [@FlipScanAlertsBot](https://t.me/FlipScanAlertsBot)
+- Dealskanaal: [@FlipScanDeals](https://t.me/FlipScanDeals)
 
-## 2. Stripe (5 min)
-1. Product "FlipScan Alerts" met twee terugkerende prijzen:
-   €4,99 per week (kopieer `price_...`) en €14,99 per maand (kopieer `price_...`)
-   De 2 dagen proefperiode zet de code zelf, niet in Stripe instellen
-2. Instellingen → Betaalmethoden: kaart, iDEAL, Bancontact en SEPA Direct Debit aan
-   (iDEAL werkt bij abonnementen via een SEPA incasso machtiging)
-3. Instellingen → Billing → Subscriptions: zet de mail "trial ending reminder" aan
-4. Instellingen → Klantportaal: activeren (opzeggen en plan wisselen toestaan)
-5. Webhook komt in stap 4
+## Waar staat wat
 
-## 3. Deploy op Railway (terminal)
+| Wil je weten | Lees |
+| --- | --- |
+| Hoe alles in elkaar zit | [docs/ARCHITECTUUR.md](docs/ARCHITECTUUR.md) |
+| Hoe de site eruitziet en waar je iets aanpast | [docs/DESIGN.md](docs/DESIGN.md) |
+| Hoe je een nieuwe versie live zet | [docs/LIVE-ZETTEN.md](docs/LIVE-ZETTEN.md) |
+| Wat nog open staat | [docs/OPEN-PUNTEN.md](docs/OPEN-PUNTEN.md) |
+| Afspraken voor wie eraan werkt (ook Claude) | [CLAUDE.md](CLAUDE.md) |
+
+## Snel starten
+
+Je hebt Node 20 of nieuwer nodig.
+
 ```bash
-cd ~/Desktop/flipscan-alerts
-git init && git add . && git commit -m "FlipScan Alerts v1"
-railway init            # nieuw project: flipscan-alerts
-railway add --database postgres
-railway up
-railway domain          # geeft je een URL, of koppel je eigen domein
+npm install
 ```
 
-Dan variabelen zetten (vul je eigen waardes in):
-```bash
-railway variables --set "DATABASE_URL=\${{Postgres.DATABASE_URL}}" \
-  --set "BASE_URL=https://JOUW-URL" \
-  --set "SESSION_SECRET=$(openssl rand -hex 32)" \
-  --set "TELEGRAM_BOT_TOKEN=JOUW_TOKEN" \
-  --set "TELEGRAM_BOT_USERNAME=FlipScanAlertsBot" \
-  --set "STRIPE_SECRET_KEY=sk_live_..." \
-  --set "STRIPE_PRICE_WEEKLY=price_1UQ2X13UAjn74n3nUg6BYoil" \
-  --set "STRIPE_PRICE_MONTHLY=price_1UQ2X13UAjn74n3nFsyizWQ6" \
-  --set "EBAY_CLIENT_ID=..." --set "EBAY_CLIENT_SECRET=..."
-```
-eBay keys: hergebruik die van flipscan-backend (`railway variables` in die map).
+**De site bekijken**, zonder database, Stripe of Telegram:
 
-## 4. Stripe webhook
-Stripe → Developers → Webhooks → endpoint `https://JOUW-URL/stripe/webhook`
-Events: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`
-Kopieer `whsec_...` en:
 ```bash
-railway variables --set "STRIPE_WEBHOOK_SECRET=whsec_..."
+npm run preview
 ```
 
-## 5. Testen
-1. Open `https://JOUW-URL`, tik "Probeer 2 dagen gratis"
-2. Bot stuurt login knop → dashboard
-3. Start de proefperiode (eerst in Stripe testmodus met kaart 4242 4242 4242 4242)
-4. Zoekopdracht maken, binnen 15 sec: bevestiging in Telegram, daarna alleen nieuwe advertenties
-5. Logs: `railway logs`
+Daarna staat hij op http://localhost:4010. Het dashboard draait daar op nepgegevens, zie [docs/DESIGN.md](docs/DESIGN.md).
 
-## Let op
-- Vinted kan Datadome blokkades geven vanaf Railway IP's. Zie je `Vinted HTTP 403` in de logs, zet dan je Puppeteer aanpak uit flipscan-backend in `scrapers/vinted.js` (fetchCookie vervangen).
-- Proefperiode en limieten: `config.js` (TRIAL_DAYS, maxSearches, intervalSec)
-- Proefperiode krijg je alleen als je nog nooit klant was (tegen misbruik)
-- Prijzen op de site: `public/index.html` en `public/dashboard.html`
+**Testen:**
+
+```bash
+npm test
+```
+
+```bash
+npm run test:db
+```
+
+De tweede draait dezelfde tests plus alles wat een echte database nodig heeft. Daarvoor moet PostgreSQL op je computer staan. Het script start zelf een tijdelijke database en ruimt die weer op.
+
+**De echte server lokaal draaien:** kopieer `.env.example` naar `.env`, vul de waarden in en start met `DISABLE_JOBS=1`, zodat er geen echte meldingen uitgaan:
+
+```bash
+DISABLE_JOBS=1 node --env-file=.env index.js
+```
+
+## Mappen
+
+```
+index.js        start van de server
+src/            de server: routes, worker, scrapers, betalingen, bot
+public/         de site en het dashboard (html, css, js, lettertypes)
+scripts/        preview, tests met database, losse hulpjes
+test/           tests
+docs/           documentatie
+```
+
+## Eerste keer opzetten (bot, Stripe, Railway)
+
+Dit is al gedaan voor de live versie. Alleen nodig als je het opnieuw of ergens anders wilt neerzetten.
+
+1. **Bot**: in Telegram bij @BotFather `/newbot`. Bewaar het token.
+2. **Stripe**: één product met twee terugkerende prijzen (€4,99 per week, €14,99 per maand). De proefperiode van 2 dagen zet de code zelf. Zet het klantportaal aan, zodat klanten zelf kunnen opzeggen en wisselen.
+3. **Railway**: nieuw project met een Postgres database. Zet de variabelen uit `.env.example` bij Variables.
+4. **Stripe webhook**: eindpunt `https://JOUW-ADRES/stripe/webhook` met de events `checkout.session.completed`, `customer.subscription.updated` en `customer.subscription.deleted`. Zet het geheim (`whsec_...`) in `STRIPE_WEBHOOK_SECRET`.
+5. **eBay**: sleutels van developer.ebay.com in `EBAY_CLIENT_ID` en `EBAY_CLIENT_SECRET`. Zonder die twee wordt eBay overgeslagen.
+
+Geheimen horen alleen in Railway. Nooit in code of commits.
