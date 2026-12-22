@@ -1,5 +1,0 @@
-{
-  "version": 1,
-  "include": ["/api/*", "/login", "/logout", "/stripe/*", "/tg/*", "/health"],
-  "exclude": []
-}

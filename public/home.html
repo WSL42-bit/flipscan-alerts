@@ -1,200 +1,222 @@
-<section class="hero">
+<section class="hero on-dark">
+  <span class="bell-mark" aria-hidden="true">{{BELL}}</span>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="hero-src">
-        <span class="hero-plats"><i class="dot mp"></i>Marktplaats <i class="dot vi"></i>Vinted <i class="dot eb"></i>eBay</span>
-        <span class="live-pill" id="hero-live">live</span>
-      </div>
+      <p class="live" id="hero-live">Live op Marktplaats, Vinted en eBay</p>
       <h1>Goede deals zijn binnen minuten weg.</h1>
-      <p class="hero-sub">Met FlipScan zie jij ze als eerste.</p>
+      <p class="hero-sub">Met FlipScan zie jij ze als eerste. Binnen een minuut een Telegram melding van elke nieuwe advertentie die past.</p>
 
       <div class="hunt" role="group" aria-label="Probeer een zoekopdracht">
         <div class="hunt-row">
-          <span class="bell">{{BELL}}</span>
-          <label class="hunt-field"><small>Waar jaag je op?</small><input id="hunt-q" type="text" maxlength="60" placeholder="iphone 13" autocomplete="off"></label>
+          <label class="hunt-field"><small>Waar jaag je op?</small><input id="hunt-q" type="text" maxlength="60" placeholder="iphone 13" autocomplete="off" enterkeyhint="search"></label>
           <label class="hunt-field hunt-max"><small>Max prijs</small><span><i>€</i><input id="hunt-max" type="text" inputmode="numeric" maxlength="5" placeholder="300"></span></label>
         </div>
-        <div class="hunt-out" id="hunt-out" aria-live="polite">Wij checken Marktplaats, Vinted en eBay elke 30 seconden en sturen je binnen een minuut een Telegram melding als er iets nieuws past.</div>
-        <a class="btn sky hunt-go" href="https://t.me/{{BOT}}?start=web">Zet mijn melding aan, 2 dagen gratis</a>
+        <div class="hunt-hits" id="hunt-hits"></div>
+        <p class="hunt-out" id="hunt-out" aria-live="polite"></p>
+        <a class="btn hunt-go" href="https://t.me/{{BOT}}?start=web">Zet mijn melding aan, 2 dagen gratis</a>
       </div>
 
-      <a class="founder" data-founder href="/prijzen" hidden><b>Founder deal</b> <span>De eerste 100 abonnees betalen €9,99 per maand. Nog <b data-founder-left>…</b> plekken.</span></a>
-      <p class="hero-note">Daarna €14,99 per maand of €4,99 per week. Zeg je binnen 2 dagen op, dan betaal je niks. <a href="/hoe-het-werkt">Zo werkt het</a></p>
-      <div class="hero-stats">
-        <div><b data-count="30">30</b><span>sec tussen checks</span></div>
-        <div><b>3</b><span>platforms</span></div>
-        <div><b data-count="25">25</b><span>zoekopdrachten</span></div>
-      </div>
+      <a class="founder" data-founder-box href="/prijzen" hidden><b>Founder deal</b><span>De eerste 100 abonnees betalen €9,99 per maand. Nog <b data-founder-left>…</b> plekken.</span></a>
+      <p class="hero-note">We checken je zoekopdracht elke 30 seconden. Na 2 dagen gratis €14,99 per maand of €4,99 per week, en zeg je binnen die 2 dagen op, dan betaal je niks. <a class="textlink" href="/hoe-het-werkt">Zo werkt het</a></p>
     </div>
-    <div class="wall" id="wall" aria-label="Echte advertenties uit de laatste check">
+
+    <div class="wall" id="wall" aria-label="Echte advertenties uit onze laatste check">
       <div class="wall-col"></div><div class="wall-col"></div><div class="wall-col"></div>
+      <span class="scan" aria-hidden="true"></span>
     </div>
   </div>
-  <a class="ping" id="ping" href="#live" aria-live="polite"></a>
+  <a class="ping" id="ping" href="#live" aria-hidden="true" tabindex="-1"></a>
 </section>
 
-<div class="wrap"><p class="notice">FlipScan is geen marktplaats en verkoopt niks. We sturen je alleen een seintje over openbare advertenties, kopen doe je zelf op het platform.</p></div>
+<div class="notice"><div class="wrap"><span class="bell">{{BELL}}</span><p>FlipScan is geen marktplaats en verkoopt niks. We sturen je alleen een seintje over openbare advertenties. Kopen doe je zelf op het platform.</p></div></div>
 
 <section id="live">
   <div class="wrap">
-    <div class="live-head">
-      <div class="head" style="margin-bottom:0">
-        <span class="eyebrow">Net gevonden</span>
-        <h2>Dit staat nu online. Wie het eerst reageert, koopt het.</h2>
+    <div class="head split">
+      <p class="label">Net gevonden</p>
+      <h2>Dit staat nu online. Wie het eerst reageert, staat vooraan.</h2>
+      <div class="live-side">
+        <p class="live" id="live-meta">Laatste check laden</p>
+        <div class="tabs" id="live-tabs" role="group" aria-label="Filter op platform">
+          <button type="button" data-p="" aria-pressed="true">Alles</button>
+          <button type="button" data-p="marktplaats" aria-pressed="false"><i class="dot mp"></i>Marktplaats</button>
+          <button type="button" data-p="vinted" aria-pressed="false"><i class="dot vi"></i>Vinted</button>
+          <button type="button" data-p="ebay" aria-pressed="false"><i class="dot eb"></i>eBay</button>
+        </div>
       </div>
-      <span class="live-pill" id="live-meta">laatste check laden…</span>
     </div>
     <div class="deals" id="live-grid">
-      <div class="deal skel"><div class="pic"></div><div class="body"><span class="t">&nbsp;</span></div></div>
-      <div class="deal skel"><div class="pic"></div><div class="body"><span class="t">&nbsp;</span></div></div>
-      <div class="deal skel"><div class="pic"></div><div class="body"><span class="t">&nbsp;</span></div></div>
-      <div class="deal skel"><div class="pic"></div><div class="body"><span class="t">&nbsp;</span></div></div>
+      <div class="deal skel"><div class="pic"></div><div class="body"><span class="t"></span></div></div>
+      <div class="deal skel"><div class="pic"></div><div class="body"><span class="t"></span></div></div>
+      <div class="deal skel"><div class="pic"></div><div class="body"><span class="t"></span></div></div>
+      <div class="deal skel"><div class="pic"></div><div class="body"><span class="t"></span></div></div>
     </div>
-    <p class="small muted" style="margin-top:14px">Echte advertenties uit onze laatste check van populaire flip-zoekopdrachten. Klik en je gaat direct naar de advertentie op het platform.</p>
-    <div class="upsell">
-      <div><b>Wil je dit soort deals binnen een minuut op je telefoon?</b><p>Stel je eigen zoekopdrachten in met prijsfilter. FlipScan checkt ze dag en nacht op Marktplaats, Vinted en eBay.</p></div>
-      <a class="btn blue" href="https://t.me/{{BOT}}?start=web">Probeer 2 dagen gratis</a>
+    <div class="live-foot">
+      <p class="fine">Echte advertenties uit onze laatste check van populaire flip-zoekopdrachten. Een klik brengt je naar de advertentie op het platform. "Onder gem." vergelijkt met de mediaan van de vraagprijzen in dezelfde check.</p>
+      <a class="btn blue" href="https://t.me/{{BOT}}?start=web">Krijg ze op je telefoon</a>
     </div>
   </div>
 </section>
 
-<section>
+<section class="race on-ink" id="race">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Scroller of flipper</span>
-      <h2>Zelf blijven verversen, of als eerste een seintje krijgen.</h2>
+    <div class="head split">
+      <p class="label">Waarom snelheid telt</p>
+      <h2>Dezelfde advertentie. Twee kopers.</h2>
+      <p class="lead">Een scherp geprijsde advertentie krijgt snel reacties. Dit is het verschil tussen zelf verversen en een seintje krijgen.</p>
     </div>
-    <div class="vs reveal">
-      <div class="card">
-        <span class="tag">De scroller</span>
-        <h3>Hoopt op geluk</h3>
-        <ul class="check cross" style="margin-top:14px">
-          <li>Ververst Marktplaats tussen de bedrijven door</li>
-          <li>Ziet de goede deal pas als er al 12 berichten op staan</li>
-          <li>Houdt drie apps tegelijk bij, en mist er twee</li>
-          <li>Koopt uit frustratie te duur</li>
+    <div class="board" data-race>
+      <ol class="axis" aria-hidden="true"><li>0:00</li><li>0:30</li><li>1:00</li><li>2 min</li><li>20 min</li><li>1 uur</li></ol>
+      <div class="playhead" aria-hidden="true"></div>
+      <p class="origin" data-step="0"><b>Advertentie komt online</b><span>iPhone 13, €220, Utrecht</span></p>
+      <div class="lane fs">
+        <p class="lane-name"><span class="bell">{{BELL}}</span>Jij, met FlipScan</p>
+        <ol>
+          <li data-step="1" data-t="0:30"><b>FlipScan ziet hem</b><span>bij de eerstvolgende check</span></li>
+          <li data-step="2" data-t="1:00"><b>Melding op je telefoon</b><span>foto, prijs, plaats en link</span></li>
+          <li data-step="3" data-t="2 min"><b>Jij stuurt het eerste bericht</b><span>"Hoi, kan ik hem vandaag ophalen?"</span></li>
+        </ol>
+      </div>
+      <div class="lane sc">
+        <p class="lane-name">Iemand zonder melding</p>
+        <ol>
+          <li class="idle" data-step="1" data-t="0:30 tot 2 min"><span>weet nog van niks</span></li>
+          <li data-step="4" data-t="20 min"><b>Opent de app in de pauze</b><span>en scrolt langs de nieuwste</span></li>
+          <li data-step="5" data-t="1 uur"><b>Ziet de advertentie</b><span>er staan al reacties op</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="fine">Voorbeeld ter illustratie. We checken een zoekopdracht elke 30 seconden (met 6 of meer zoektermen elke 60 of 90 seconden) en sturen de melding binnen een minuut. Hoe snel een verkoper reageert, hebben wij niet in de hand.</p>
+  </div>
+</section>
+
+<section class="filters" id="filters">
+  <div class="wrap">
+    <div class="head split">
+      <p class="label">Jouw filters</p>
+      <h2>Jij bepaalt wat een deal is.</h2>
+      <p class="lead">Hoe scherper je zoekopdracht, hoe minder ruis. Alles hieronder stel je per zoekopdracht in op je dashboard.</p>
+    </div>
+    <div class="bento">
+      <article class="cell c-terms reveal">
+        <p class="cell-label">Zoektermen <span class="num">3/15</span></p>
+        <div class="chips"><span>iphone 13</span><span>iphone 13 pro</span><span>iphone 14</span><em>+ nog een term</em></div>
+        <p class="cell-label sub">Niet met deze woorden</p>
+        <div class="chips ex"><span>defect</span><span>icloud</span><span>scherm</span></div>
+        <p class="cell-label sub">Hoe vaak we checken</p>
+        <div class="tempo"><span class="on"><b>1 tot 5 termen</b>elke 30 sec</span><span><b>6 tot 10 termen</b>elke 60 sec</span><span><b>11 tot 15 termen</b>elke 90 sec</span></div>
+        <h3>Tot 15 zoektermen per zoekopdracht</h3>
+        <p>Vang alle varianten in één keer en sluit woorden uit die je niet wilt zien. Je kan 25 zoekopdrachten tegelijk laten lopen.</p>
+      </article>
+
+      <article class="cell c-phone on-dark reveal" aria-label="Voorbeeld van een Telegram melding">
+        <div class="phone">
+          <div class="phone-bar"><span class="bell">{{BELL}}</span><div><b>FlipScan Alerts</b><small id="feed-status">bot</small></div></div>
+          <div class="phone-feed" id="feed">
+            <div class="msg"><div class="msg-pic"></div><b>Advertenties laden</b><span>Marktplaats · Vinted · eBay</span></div>
+          </div>
+        </div>
+        <div class="phone-copy">
+          <h3>Zo komt hij binnen</h3>
+          <p>Foto, prijs, platform, plaats en de zoekopdracht waar hij bij hoort. Eén tik en je zit in de advertentie.</p>
+        </div>
+      </article>
+
+      <article class="cell c-price reveal">
+        <p class="cell-label">Prijs</p>
+        <div class="range" aria-hidden="true"><i></i><b class="num">€150</b><b class="num">€450</b></div>
+        <h3>Minimum en maximum</h3>
+        <p>Een iPhone van €900 zie je niet als je op €450 jaagt.</p>
+      </article>
+
+      <article class="cell c-quiet reveal">
+        <p class="cell-label">Stille uren</p>
+        <div class="clock" aria-hidden="true"><i></i><i></i><span class="num">23:00</span><span class="num">07:00</span></div>
+        <h3>'s Nachts geen gepiep</h3>
+        <p>Kies de uren waarin je telefoon stil blijft.</p>
+      </article>
+
+      <article class="cell c-near reveal">
+        <p class="cell-label">Afstand <span>alleen Marktplaats</span></p>
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i><b class="num">25 km</b></div>
+        <h3>Alleen bij jou in de buurt</h3>
+        <p>Postcode plus een straal van 3 tot 75 km.</p>
+      </article>
+
+      <article class="cell c-junk reveal">
+        <p class="cell-label">Rommelfilter <span>staat altijd aan</span></p>
+        <ul class="junk" aria-hidden="true">
+          <li><s>iPhone 13 hoesje transparant</s></li>
+          <li><s>iPhone 13 defect, voor onderdelen</s></li>
+          <li><s>Ruilen tegen iPhone 13</s></li>
+          <li class="ok">iPhone 13 128GB zwart</li>
         </ul>
-      </div>
-      <div class="card win">
-        <span class="tag"><span class="bell">{{BELL}}</span>De flipper met FlipScan</span>
-        <h3>Is er gewoon als eerste</h3>
-        <ul class="check" style="margin-top:14px">
-          <li>Krijgt elke nieuwe advertentie binnen een minuut op zijn telefoon</li>
-          <li>Stuurt het eerste bericht, en krijgt de beste prijs</li>
-          <li>Eén overzicht voor Marktplaats, Vinted en eBay</li>
-          <li>Filtert op prijs, dus alleen deals die echt kloppen</li>
-        </ul>
-      </div>
+        <h3>Geen hoesjes en onderdelen</h3>
+        <p>Accessoires, losse onderdelen, defecte spullen en ruilverzoeken halen we er zelf uit, tenzij je er juist op zoekt.</p>
+      </article>
+
+      <article class="cell c-more reveal">
+        <p class="cell-label">En verder</p>
+        <div class="segs" aria-hidden="true">
+          <div><span>Nieuw</span><span class="on">Zo goed als nieuw</span><span>Gebruikt</span></div>
+          <div><span class="on">Ophalen</span><span>Verzenden</span></div>
+          <div class="switch"><span>Alleen vaste prijs</span><i></i></div>
+        </div>
+        <h3>Staat, levering, vaste prijs</h3>
+        <p>Geen zin in bieden of verzenden? Zet het uit.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="bg-blue">
-  <span class="bell-mark" style="right:-80px;top:-60px;width:420px;height:420px;opacity:.1">{{BELL}}</span>
+<section class="on-cream" id="calculator">
   <div class="wrap">
-    <div class="grid-2" style="align-items:end">
-      <div>
-        <span class="eyebrow">Snelheid</span>
-        <h2>Sneller dan je vinger kan verversen.</h2>
-      </div>
-      <p class="lead">Wij checken jouw zoekopdrachten de hele dag door, ook als je slaapt, werkt of in de sportschool staat. Nieuw? Dan staat het binnen een halve minuut op je scherm.</p>
-    </div>
-    <div class="stats" style="margin-top:56px">
-      <div class="stat"><b><i data-count="30">30</i> sec</b><span>tussen elke check van jouw zoekopdracht</span></div>
-      <div class="stat"><b>3</b><span>platforms in één overzicht: Marktplaats, Vinted en eBay</span></div>
-      <div class="stat"><b data-count="25">25</b><span>zoekopdrachten tegelijk, elk met eigen prijsfilter</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="bg-night">
-  <div class="wrap grid-2">
-    <div class="phone reveal" aria-label="Voorbeeld van een Telegram melding">
-      <div class="phone-bar">
-        <span class="bell">{{BELL}}</span>
-        <div><b>FlipScan Alerts</b><small><span class="live-pill" id="feed-status">echte advertenties, live</span></small></div>
-      </div>
-      <div id="feed">
-        <div class="alert"><div class="media thumb"><div class="ph"></div></div><b>Advertenties laden…</b><div class="row"><span class="price">€ …</span><span>Marktplaats · Vinted · eBay</span></div></div>
-        <div class="alert"><div class="media thumb"><div class="ph"></div></div><b>&nbsp;</b><div class="row"><span class="price">&nbsp;</span><span>&nbsp;</span></div></div>
-      </div>
-    </div>
-    <div>
-      <span class="eyebrow">Automatisch</span>
-      <h2>Eén keer instellen, daarna werkt het voor je.</h2>
-      <p class="lead" style="margin:20px 0 28px">Typ waar je naar zoekt, kies de platforms en je maximale prijs. Klaar. Elke melding komt met foto, prijs, locatie en een knop die direct de advertentie opent.</p>
-      <ul class="check">
-        <li>Geen app installeren, alleen Telegram (gratis)</li>
-        <li>Alleen nieuwe advertenties, nooit dubbele meldingen</li>
-        <li>Pauzeren met één tik, bijvoorbeeld op vakantie</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="bg-soft" id="calculator">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Winst-calculator</span>
+    <div class="head split">
+      <p class="label">Winst-calculator</p>
       <h2>Wat levert flippen jou op?</h2>
-      <p class="lead">Vul in met hoeveel geld je werkt en welke marge je haalt. Dit is een schatting op basis van jouw eigen invoer, geen belofte.</p>
+      <p class="lead">Vul in met hoeveel geld je werkt en welke marge je haalt. Dit is een schatting op basis van je eigen invoer, geen belofte.</p>
     </div>
     <div class="calc reveal" id="calc">
       <div class="calc-in">
-        <div class="field"><label for="budget">Budget om mee in te kopen <output id="out-budget">€300</output></label>
+        <div class="field"><label for="budget">Budget om mee in te kopen <output class="num" id="out-budget" for="budget">€300</output></label>
           <input type="range" id="budget" min="100" max="3000" step="50" value="300"></div>
-        <div class="field"><label for="margin">Gemiddelde winst per flip <output id="out-margin">25%</output></label>
+        <div class="field"><label for="margin">Gemiddelde winst per flip <output class="num" id="out-margin" for="margin">25%</output></label>
           <input type="range" id="margin" min="5" max="60" step="1" value="25"></div>
-        <div class="field" style="margin-bottom:0"><label>Hoe vaak draai je je budget rond?</label>
+        <div class="field"><span class="field-t">Hoe vaak draai je je budget rond?</span>
           <div class="seg">
-            <button type="button" data-turns="1" aria-pressed="false">Rustig<br><span class="small muted">1x per maand</span></button>
-            <button type="button" data-turns="2" aria-pressed="true">Normaal<br><span class="small">2x per maand</span></button>
-            <button type="button" data-turns="4" aria-pressed="false">Actief<br><span class="small muted">4x per maand</span></button>
+            <button type="button" data-turns="1" aria-pressed="false">Rustig<small>1x per maand</small></button>
+            <button type="button" data-turns="2" aria-pressed="true">Normaal<small>2x per maand</small></button>
+            <button type="button" data-turns="4" aria-pressed="false">Actief<small>4x per maand</small></button>
           </div>
         </div>
       </div>
       <div class="calc-out">
-        <div>
-          <span class="muted small">Geschatte winst per maand</span>
-          <div class="big" id="res-month">€150</div>
-        </div>
-        <div>
-          <div class="row"><span>Budget rondgedraaid</span><b id="res-flips">2x per maand</b></div>
-          <div class="row"><span>Na FlipScan (€14,99 p/m)</span><b id="res-net">€135</b></div>
-          <div class="row"><span>Per jaar</span><b id="res-year">€1.620</b></div>
-        </div>
-        <a class="btn" href="/prijzen">Kies een abonnement</a>
+        <p class="cell-label">Geschatte winst per maand</p>
+        <p class="big num" id="res-month">€150</p>
+        <dl>
+          <div><dt>Budget rondgedraaid</dt><dd class="num" id="res-flips">2x per maand</dd></div>
+          <div><dt>Na FlipScan (€14,99 p/m)</dt><dd class="num" id="res-net">€135</dd></div>
+          <div><dt>Per jaar</dt><dd class="num" id="res-year">€1.620</dd></div>
+        </dl>
+        <a class="btn sky" href="/prijzen">Bekijk de prijzen</a>
       </div>
     </div>
-    <p class="small muted" style="margin-top:14px">Je echte resultaat hangt af van wat je koopt, hoe snel je verkoopt en je onderhandelingsskills.</p>
+    <p class="fine" style="margin-top:18px">Je echte resultaat hangt af van wat je koopt, hoe snel je verkoopt en hoe je onderhandelt.</p>
   </div>
 </section>
 
-<section>
+<section class="academy-teaser">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Platforms</span>
-      <h2>Alle grote tweedehands markten, één melding.</h2>
+    <div class="head split">
+      <p class="label">Academy</p>
+      <h2>Leer flippen. Gratis.</h2>
+      <p class="lead">Drie korte gidsen over inkopen, zoekopdrachten en veilig handelen. Ook zonder abonnement te lezen.</p>
     </div>
-    <div class="grid-3">
-      <div class="card pcard mp reveal"><div class="media wide live" data-live="3" data-platform="marktplaats" style="margin-bottom:20px"><div class="ph"></div></div>
-        <h3><i class="dot mp" style="display:inline-block;margin-right:8px"></i>Marktplaats</h3><p>Elektronica, fietsen, meubels, gereedschap. De grootste bron voor lokale deals.</p></div>
-      <div class="card pcard vi reveal"><div class="media wide live" data-live="3" data-platform="vinted" style="margin-bottom:20px"><div class="ph"></div></div>
-        <h3><i class="dot vi" style="display:inline-block;margin-right:8px"></i>Vinted</h3><p>Sneakers, merkkleding, vintage. Snel verkocht, dus snelheid is alles.</p></div>
-      <div class="card pcard eb reveal"><div class="media wide live" data-live="3" data-platform="ebay" style="margin-bottom:20px"><div class="ph"></div></div>
-        <h3><i class="dot eb" style="display:inline-block;margin-right:8px"></i>eBay</h3><p>Retro games, verzamelobjecten en tech. Ook aanbod uit het buitenland dat naar Nederland verzendt.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="tight">
-  <div class="wrap">
-    <div class="head" style="margin-bottom:32px"><span class="eyebrow">Academy</span><h2>Leer flippen als een pro. Gratis.</h2></div>
-    <div class="articles reveal">
-      <a class="article" href="/academy/beginnen-met-flippen"><div class="media live" data-live="1"><img src="/img/academy-beginnen.jpg" alt=""><div class="ph"></div></div><span class="small muted">5 min lezen</span><h3>Beginnen met flippen: je eerste €100 winst</h3></a>
-      <a class="article" href="/academy/goede-zoekopdracht"><div class="media live" data-live="1"><img src="/img/academy-zoekopdracht.jpg" alt=""><div class="ph"></div></div><span class="small muted">4 min lezen</span><h3>De perfecte zoekopdracht instellen</h3></a>
-      <a class="article" href="/academy/veilig-kopen"><div class="media live" data-live="1"><img src="/img/academy-veilig.jpg" alt=""><div class="ph"></div></div><span class="small muted">4 min lezen</span><h3>Veilig kopen en oplichters herkennen</h3></a>
-    </div>
+    <ol class="reads">
+      <li><a href="/academy/beginnen-met-flippen"><span class="num">01</span><h3>Beginnen met flippen: je eerste €100 winst</h3><p>Wat je koopt, hoeveel je biedt en hoe je het weer verkoopt.</p><em>5 min</em></a></li>
+      <li><a href="/academy/goede-zoekopdracht"><span class="num">02</span><h3>De perfecte zoekopdracht instellen</h3><p>Zoektermen, uitsluitwoorden en prijsfilters die alleen echte deals doorlaten.</p><em>4 min</em></a></li>
+      <li><a href="/academy/veilig-kopen"><span class="num">03</span><h3>Veilig kopen en oplichters herkennen</h3><p>De rode vlaggen die je bij elke advertentie checkt.</p><em>4 min</em></a></li>
+    </ol>
   </div>
 </section>
 
@@ -202,10 +224,10 @@
   <div class="wrap">
     <div class="cta">
       <span class="bell-mark">{{BELL}}</span>
-      <div><h2>Mis nooit meer een deal die je had moeten hebben.</h2><p style="margin-top:12px;opacity:.85">2 dagen gratis, daarna €14,99 per maand. Eén goede flip en je hebt het terugverdiend.</p></div>
-      <a class="btn" href="https://t.me/{{BOT}}?start=web">Start gratis proef</a>
+      <div><h2>De volgende goede deal hoeft niet naar een ander te gaan.</h2><p style="margin-top:18px">2 dagen gratis, daarna €14,99 per maand of €4,99 per week. Zeg je binnen 2 dagen op, dan betaal je niks.</p></div>
+      <div class="actions"><a class="btn sky" href="https://t.me/{{BOT}}?start=web">Start gratis proef</a><a class="btn ghost" href="/prijzen">Bekijk prijzen</a></div>
     </div>
   </div>
 </section>
 
-<div class="sticky-cta"><span><span class="bell">{{BELL}}</span>2 dagen gratis, daarna €14,99 p/m</span><a class="btn" href="https://t.me/{{BOT}}?start=web">Start gratis</a></div>
+<div class="sticky-cta"><span data-sticky-text>2 dagen gratis, daarna €14,99 p/m</span><a class="btn sky" href="https://t.me/{{BOT}}?start=web">Start gratis</a></div>

@@ -1,0 +1,7 @@
+/* Wordt alleen geladen als de gelicentieerde bestanden in /assets/fonts staan (zie LEESMIJ.txt daar).
+   Vervangt Geist Mono door Apercu Mono Pro in koppen, labels en cijfers. */
+@font-face{font-family:'Apercu Mono Pro';src:url('/assets/fonts/ApercuMonoPro-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Apercu Mono Pro';src:url('/assets/fonts/ApercuMonoPro-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Apercu Mono Pro';src:url('/assets/fonts/ApercuMonoPro-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Apercu Mono Pro';src:url('/assets/fonts/ApercuMonoPro-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+:root{--f-mono:'Apercu Mono Pro','Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}

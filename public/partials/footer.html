@@ -1,17 +1,21 @@
-<footer>
+<footer class="foot">
   <span class="bell-mark">{{BELL}}</span>
   <div class="wrap">
-    <div class="foot">
-      <div>
+    <div class="foot-top">
+      <div class="foot-pitch">
         <a class="logo" href="/"><span class="bell">{{BELL}}</span>FlipScan<small>ALERTS</small></a>
-        <p class="muted small" style="margin-top:14px;max-width:300px">Telegram meldingen van nieuwe advertenties op Marktplaats, Vinted en eBay.</p>
-        <a class="btn mint" href="https://t.me/{{BOT}}?start=web" style="margin-top:20px;display:inline-flex;color:var(--ink);padding:12px 20px;font-size:14px">Probeer 2 dagen gratis</a>
+        <p>Telegram meldingen van nieuwe advertenties op Marktplaats, Vinted en eBay. Jij kiest de zoektermen, wij houden de wacht.</p>
+        <div><a class="btn sky sm" href="https://t.me/{{BOT}}?start=web">Probeer 2 dagen gratis</a></div>
       </div>
-      <div><h4>Product</h4><a href="/hoe-het-werkt">Hoe het werkt</a><a href="/prijzen">Prijzen</a><a href="/#calculator">Winst-calculator</a><a href="/dashboard">Dashboard</a></div>
-      <div><h4>Academy</h4><a href="/academy/beginnen-met-flippen">Beginnen met flippen</a><a href="/academy/goede-zoekopdracht">De perfecte zoekopdracht</a><a href="/academy/veilig-kopen">Veilig kopen</a></div>
-      <div><h4>Over</h4><a href="/prijzen#faq">Veelgestelde vragen</a><a href="/voorwaarden">Voorwaarden en privacy</a><a href="https://t.me/{{BOT}}">Telegram bot</a><a href="https://t.me/FlipScanDeals">Dealskanaal</a></div>
+      <nav aria-label="Product"><h4>Product</h4><a href="/hoe-het-werkt">Hoe het werkt</a><a href="/prijzen">Prijzen</a><a href="/#calculator">Winst-calculator</a><a href="/dashboard">Dashboard</a></nav>
+      <nav aria-label="Academy"><h4>Academy</h4><a href="/academy/beginnen-met-flippen">Beginnen met flippen</a><a href="/academy/goede-zoekopdracht">De perfecte zoekopdracht</a><a href="/academy/veilig-kopen">Veilig kopen</a></nav>
+      <nav aria-label="Over FlipScan"><h4>Over</h4><a href="/prijzen#faq">Veelgestelde vragen</a><a href="/voorwaarden">Voorwaarden en privacy</a><a href="https://t.me/{{BOT}}">Telegram bot</a><a href="https://t.me/FlipScanDeals">Dealskanaal</a></nav>
     </div>
-    <div class="legal"><span>© 2026 FlipScan Alerts · KvK 93466285 · contact via <a href="https://t.me/FlipScanAlertsBot" style="color:inherit">Telegram</a></span><span>Niet gelieerd aan Marktplaats, Vinted of eBay</span></div>
+    <p class="foot-word" aria-hidden="true">FlipScan</p>
+    <div class="foot-status">
+      <span class="live" data-live-status>We checken dag en nacht</span>
+      <span><i><b class="dot mp"></b>Marktplaats</i><i><b class="dot vi"></b>Vinted</i><i><b class="dot eb"></b>eBay</i></span>
+    </div>
+    <div class="legal"><span>© {{YEAR}} FlipScan Alerts · KvK 93466285 · contact via de <a href="https://t.me/{{BOT}}">Telegram bot</a></span><span>Niet gelieerd aan Marktplaats, Vinted of eBay</span></div>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>

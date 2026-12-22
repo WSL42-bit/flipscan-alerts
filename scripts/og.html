@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Bron van public/img/og.jpg (deelafbeelding voor WhatsApp, Telegram en socials).
+     Opnieuw maken: start `npm run preview`, open http://localhost:4010/__og in een venster van 1200x630 en maak een schermafbeelding. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Geist Mono';src:url('/assets/fonts/GeistMono.woff2') format('woff2');font-weight:100 900}
+@font-face{font-family:'Geist';src:url('/assets/fonts/Geist.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#086288 radial-gradient(rgba(255,255,255,.1) 1.5px,transparent 1.6px) 0 0/26px 26px;color:#fff;font-family:'Geist',sans-serif;position:relative;padding:64px 72px}
+.logo{display:flex;align-items:center;gap:16px;font:500 34px/1 'Geist Mono',monospace;letter-spacing:-.05em}
+.logo i{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#0E1116}
+.logo svg{width:30px;height:30px}
+.logo small{font-size:14px;letter-spacing:.2em;color:#97D7FF;margin-left:4px}
+h1{font:500 74px/1.02 'Geist Mono',monospace;letter-spacing:-.055em;margin-top:72px;max-width:800px}
+p{font-size:28px;line-height:1.35;color:#CFEBFB;margin-top:26px;max-width:640px}
+.row{position:absolute;left:72px;bottom:60px;display:flex;align-items:center;gap:22px;font:500 22px 'Geist Mono',monospace}
+.pill{background:#97D7FF;color:#0B2A3A;padding:18px 30px;border-radius:999px}
+.dots{display:flex;gap:18px;color:#CFEBFB;font-size:19px}
+.dots span{display:flex;align-items:center;gap:8px}
+.dots b{width:11px;height:11px;border-radius:50%}
+.mark{position:absolute;right:-90px;top:60px;width:520px;height:520px;color:rgba(255,255,255,.09)}
+.scan{position:absolute;right:0;top:0;bottom:0;width:6px;background:#97D7FF}
+</style>
+</head>
+<body>
+<svg class="mark" viewBox="0 0 16 16" fill="none"><path d="M3 11.5V6.5a5 5 0 0 1 10 0v5l1.5 1.5h-13L3 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="logo"><i><svg viewBox="0 0 16 16" fill="none"><path d="M3 11.5V6.5a5 5 0 0 1 10 0v5l1.5 1.5h-13L3 11.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></i>FlipScan<small>ALERTS</small></div>
+<h1>Als eerste bij elke nieuwe advertentie.</h1>
+<p>Binnen een minuut een Telegram melding van wat er nieuw online komt.</p>
+<div class="row"><span class="pill">2 dagen gratis proberen</span><span class="dots"><span><b style="background:#E9741B"></b>Marktplaats</span><span><b style="background:#09B1BA"></b>Vinted</span><span><b style="background:#E53238"></b>eBay</span></span></div>
+<div class="scan"></div>
+</body>
+</html>

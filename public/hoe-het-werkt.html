@@ -1,59 +1,119 @@
-<section class="page-hero">
+<section class="page-hero on-dark">
   <span class="bell-mark">{{BELL}}</span>
   <div class="wrap">
-    <span class="eyebrow">Hoe het werkt</span>
-    <h1>In twee minuten klaar.<br>Daarna doet FlipScan het werk.</h1>
-    <p class="lead">Geen app, geen account met wachtwoord. Je logt in via Telegram, stelt in waar je naar zoekt en krijgt meldingen zodra er iets nieuws online komt.</p>
-  </div>
-</section>
-
-<section class="tight">
-  <div class="wrap grid-3">
-    <div class="card"><span class="num">Stap 1</span><h3>Open de bot</h3><p>Tik op "Probeer 2 dagen gratis". Telegram opent @{{BOT}}. Tik op Start en je bent aangemeld.</p></div>
-    <div class="card"><span class="num">Stap 2</span><h3>Start je proefperiode</h3><p>De bot stuurt een knop naar je dashboard. Kies week of maand, de eerste 2 dagen betaal je niks.</p></div>
-    <div class="card"><span class="num">Stap 3</span><h3>Stel je zoekopdracht in</h3><p>Zoekterm, platforms en een minimum en maximum prijs. Je kan er 25 tegelijk laten lopen.</p></div>
+    <p class="label">Hoe het werkt</p>
+    <h1>In twee minuten klaar. Daarna doet FlipScan het werk.</h1>
+    <p class="lead">Geen app, geen account met wachtwoord. Je logt in via Telegram, stelt in waar je naar zoekt en krijgt een melding zodra er iets nieuws online komt.</p>
   </div>
 </section>
 
 <section>
-  <div class="wrap grid-2">
+  <div class="wrap">
+    <ol class="flow">
+      <li class="reveal">
+        <span class="flow-n num" aria-hidden="true">01</span>
+        <div class="flow-t">
+          <h2>Open de bot</h2>
+          <p>Tik op "Probeer 2 dagen gratis". Telegram opent @{{BOT}}. Tik op Start en je bent aangemeld, zonder wachtwoord.</p>
+          <a class="btn blue" href="https://t.me/{{BOT}}?start=web">Open Telegram</a>
+        </div>
+        <div class="snip chat" aria-hidden="true">
+          <p class="bub me">/start</p>
+          <p class="bub">👋 Welkom bij <b>FlipScan Alerts</b>!<br><br>De eerste 2 dagen zijn gratis, daarna €4,99 per week of €14,99 per maand.<br><br>Tik op de knop om je zoekopdrachten in te stellen (link is 15 min geldig).<span class="bub-btn">⚙️ Open dashboard</span></p>
+        </div>
+      </li>
+      <li class="reveal">
+        <span class="flow-n num" aria-hidden="true">02</span>
+        <div class="flow-t">
+          <h2>Start je proefperiode</h2>
+          <p>De knop in de chat brengt je naar je dashboard. Kies week of maand en vul een betaalmethode in. De eerste 2 dagen wordt er niks afgeschreven.</p>
+        </div>
+        <div class="snip pick" aria-hidden="true">
+          <div class="pick-row on"><span><b>Per maand</b><small>€0,49 per dag</small></span><b class="num">€14,99</b></div>
+          <div class="pick-row"><span><b>Per week</b><small>omgerekend €21,62 per maand</small></span><b class="num">€4,99</b></div>
+          <span class="pick-btn">Start 2 dagen gratis</span>
+        </div>
+      </li>
+      <li class="reveal">
+        <span class="flow-n num" aria-hidden="true">03</span>
+        <div class="flow-t">
+          <h2>Stel je zoekopdracht in</h2>
+          <p>Zoektermen, platforms en een minimum en maximum prijs. Begin met een kant-en-klaar voorbeeld of bouw je eigen. Je kan er 25 tegelijk laten lopen.</p>
+        </div>
+        <div class="snip form" aria-hidden="true">
+          <small>Zoektermen</small>
+          <div class="chips"><span>nike dunk</span><span>jordan 1</span><em>+ nog een term</em></div>
+          <small>Prijs</small>
+          <div class="form-row"><span>€ 30</span><i>tot</i><span>€ 120</span></div>
+          <small>Platforms</small>
+          <div class="form-row plats"><span class="on"><i class="dot vi"></i>Vinted</span><span class="on"><i class="dot mp"></i>Marktplaats</span><span><i class="dot eb"></i>eBay</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="on-ink">
+  <div class="wrap anatomy">
     <div>
-      <span class="eyebrow">De melding</span>
-      <h2>Alles wat je nodig hebt om direct te beslissen.</h2>
-      <p class="lead" style="margin:20px 0 28px">Elke melding is gemaakt om in twee seconden te zien of het de moeite waard is.</p>
-      <ul class="check">
-        <li>Foto van de advertentie</li>
-        <li>Prijs, platform en locatie</li>
-        <li>Bij welke zoekopdracht hij hoort</li>
-        <li>Een knop die de advertentie direct opent</li>
-      </ul>
+      <p class="label">De melding</p>
+      <h2 style="margin:18px 0 20px">Alles om in twee seconden te beslissen.</h2>
+      <p class="lead">Zo ziet een melding eruit in Telegram. Geen omweg via onze site: de knop opent de advertentie op het platform zelf.</p>
+      <ol class="parts">
+        <li><b class="num">1</b><span><b>Foto</b> van de advertentie</span></li>
+        <li><b class="num">2</b><span><b>Titel en prijs</b> zoals de verkoper ze invulde</span></li>
+        <li><b class="num">3</b><span><b>Platform en plaats</b>, met de afstand als je een postcode instelt</span></li>
+        <li><b class="num">4</b><span><b>Zoekterm</b> waar hij bij hoort</span></li>
+        <li><b class="num">5</b><span><b>Knop</b> die de advertentie direct opent</span></li>
+      </ol>
     </div>
-    <div class="media live" data-live="1"><img src="/img/melding-close-up.jpg" alt="Telegram melding met foto van de advertentie"><div class="ph"></div></div>
-  </div>
-</section>
-
-<section class="bg-soft">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Slim gebouwd</span><h2>Alleen wat nieuw is. Nooit spam.</h2></div>
-    <div class="grid-3">
-      <div class="card"><h3>Geen oude advertenties</h3><p>Bij een nieuwe zoekopdracht onthouden we eerst wat er al online staat. Je krijgt alleen wat daarna verschijnt.</p></div>
-      <div class="card"><h3>Prijsfilter</h3><p>Stel een maximum in en je ziet nooit meer een iPhone van €900 als je op €300 jaagt.</p></div>
-      <div class="card"><h3>Pauzeren</h3><p>Stuur /pauze naar de bot en het is stil. Met /hervat staat alles weer aan.</p></div>
+    <div class="note-card reveal" aria-label="Voorbeeld van een Telegram melding">
+      <div class="note-pic"><span class="bell">{{BELL}}</span><i class="pin num">1</i></div>
+      <p><b>Apple iPhone 13 128GB zwart, zo goed als nieuw</b><i class="pin num">2</i></p>
+      <p>💶 €220,00</p>
+      <p>🟠 Marktplaats · Utrecht (6 km)<i class="pin num">3</i></p>
+      <p>🔎 iphone 13<i class="pin num">4</i></p>
+      <span class="note-btn">Bekijk advertentie<i class="pin num">5</i></span>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Telegram commando's</span><h2>Ook vanuit de chat te bedienen.</h2></div>
-    <div class="faq">
-      <details open><summary>/login</summary><p>Stuurt een veilige link naar je dashboard. Geldig voor 15 minuten.</p></details>
-      <details><summary>/zoekopdrachten</summary><p>Overzicht van al je zoekopdrachten en welke aan of uit staan.</p></details>
-      <details><summary>/pauze en /hervat</summary><p>Zet alle meldingen tijdelijk stil of weer aan.</p></details>
+    <div class="head split">
+      <p class="label">De spelregels</p>
+      <h2>Alleen wat nieuw is. Geen ruis.</h2>
+      <p class="lead">Dit doet FlipScan uit zichzelf, zonder dat je er iets voor instelt.</p>
     </div>
+    <dl class="rules">
+      <div><dt>Alleen nieuw</dt><dd>Bij een nieuwe zoekopdracht onthouden we eerst wat er al online staat. Je krijgt alleen wat daarna verschijnt.</dd></div>
+      <div><dt>Vers</dt><dd>Geeft het platform een plaatsingstijd mee, dan sturen we alleen advertenties van de laatste 90 minuten. Oude advertenties die omhoog geplaatst worden, zie je dus niet.</dd></div>
+      <div><dt>Geen reclame</dt><dd>Topadvertenties en gesponsorde resultaten slaan we over. Je krijgt de gewone advertenties van gewone verkopers.</dd></div>
+      <div><dt>Geen rommel</dt><dd>Hoesjes, losse onderdelen, defecte spullen en ruilverzoeken halen we eruit, tenzij je er juist op zoekt.</dd></div>
+      <div><dt>Tempo</dt><dd>Een zoekopdracht met 1 tot 5 zoektermen checken we elke 30 seconden. Met 6 tot 10 termen is dat elke 60 seconden, met 11 tot 15 elke 90.</dd></div>
+      <div><dt>eBay</dt><dd>Alleen aanbod uit de EU, en geen advertenties die als "voor onderdelen" zijn aangemerkt.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="on-cream">
+  <div class="wrap">
+    <div class="head split">
+      <p class="label">Telegram commando's</p>
+      <h2>Ook vanuit de chat te bedienen.</h2>
+      <p class="lead">Stuur een commando naar de bot. Handig als je onderweg bent.</p>
+    </div>
+    <dl class="cmds">
+      <div><dt class="mono">/login</dt><dd>Stuurt een knop naar je dashboard. De link is 15 minuten geldig, daarna blijf je 30 dagen ingelogd.</dd></div>
+      <div><dt class="mono">/zoekopdrachten</dt><dd>Overzicht van al je zoekopdrachten, met filters en of ze aan of uit staan.</dd></div>
+      <div><dt class="mono">/pauze</dt><dd>Zet alle meldingen stil. Handig op vakantie.</dd></div>
+      <div><dt class="mono">/hervat</dt><dd>Zet alles weer aan.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="tight">
-  <div class="wrap"><div class="cta"><h2>Klaar om als eerste te zijn?</h2><a class="btn" href="https://t.me/{{BOT}}?start=web">Probeer 2 dagen gratis</a></div></div>
+  <div class="wrap"><div class="cta"><span class="bell-mark">{{BELL}}</span><h2>Klaar om als eerste te zijn?</h2><div class="actions"><a class="btn sky" href="https://t.me/{{BOT}}?start=web">Probeer 2 dagen gratis</a><a class="btn ghost" href="/prijzen">Bekijk prijzen</a></div></div></div>
 </section>
+
+<div class="sticky-cta"><span data-sticky-text>2 dagen gratis, daarna €14,99 p/m</span><a class="btn sky" href="https://t.me/{{BOT}}?start=web">Start gratis</a></div>

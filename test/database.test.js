@@ -1,20 +1,14 @@
+// De kern van de betrouwbaarheid, tegen een echte PostgreSQL: baseline, wachtrij, opnieuw proberen, eigenaar en limiet.
+// Draait alleen met TEST_DATABASE_URL (npm run test:db regelt dat).
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { Pool } = require('pg');
-const url = process.env.TEST_DATABASE_URL;
+const { url, scopedDatabase } = require('./helpers/pg');
 test('PostgreSQL search and notification integration', { skip: !url }, async t => {
-  assert.ok(['localhost', '127.0.0.1'].includes(new URL(url).hostname), 'Tests must never use production');
-  const admin = new Pool({ connectionString: url });
-  const schema = 'flipscan_test_' + process.pid;
-  await admin.query('CREATE SCHEMA ' + schema);
-  const scoped = new URL(url);
-  scoped.searchParams.set('options', '-c search_path=' + schema);
-  process.env.DATABASE_URL = scoped.toString();
-  const db = require('../db');
-  const { mutate } = require('../searches');
-  const { createWorker, matches } = require('../worker');
+  const scope = await scopedDatabase('core');
+  const db = scope.db;
+  const { mutate } = require('../src/searches');
+  const { createWorker, matches } = require('../src/worker');
   try {
-    await db.init();
     await db.pool.query("INSERT INTO alert_users(chat_id,tier) VALUES (101,'pro'),(202,'pro')");
     const created = await mutate(db.pool, '101', null, { query: 'Nintendo Switch', platforms: ['vinted'] }, 'create');
     const id = created.data.id;
@@ -76,8 +70,6 @@ test('PostgreSQL search and notification integration', { skip: !url }, async t =
       assert.equal(matches({ title: 'Gameboy', price: 1 }, { query: 'Gameboy', max_price: 0 }), false);
     });
   } finally {
-    await db.pool.end();
-    await admin.query('DROP SCHEMA ' + schema + ' CASCADE');
-    await admin.end();
+    await scope.close();
   }
 });
