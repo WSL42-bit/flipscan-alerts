@@ -10,6 +10,7 @@ var db = require('./db');
 var tg = require('./telegram');
 var livefeed = require('./livefeed');
 var channel = require('./channel');
+var platforms = require('./platforms');
 
 var FOUNDER_TOTAL = 100;
 var FOUNDER_CENTS = 999;
@@ -243,8 +244,20 @@ function workerLine() {
   return '🔁 Checks laatste uur: ' + m.checks + ', mediane vertraging ' + (m.medianGapSec == null ? 'onbekend' : Math.round(m.medianGapSec) + 's') +
     '\n📨 Meldingen laatste uur: ' + m.sent + (m.sendFailures ? ' (' + m.sendFailures + ' mislukt, opnieuw geprobeerd)' : '') +
     (m.ageSamples ? '\n⏱ Van plaatsing tot melding: mediaan ' + Math.round(m.medianAgeSec) + 's (' + m.ageSamples + ' gemeten)' : '') +
-    (errors ? '\n⚠️ Mislukte verzoeken: ' + errors : '');
+    (errors ? '\n⚠️ Mislukte verzoeken: ' + errors : '') +
+    platforms.statsLines().map(function (l) { return '\n' + l; }).join('');
 }
+
+// Bericht naar de beheerder (als die zich bij de bot heeft gemeld)
+async function notifyAdmin(text) {
+  var a = (await db.pool.query("SELECT v FROM growth_kv WHERE k='admin_chat'")).rows[0];
+  if (a) await tg.sendMessage(a.v, text);
+}
+var kv = {
+  get: async function (k) { var r = (await db.pool.query('SELECT v FROM growth_kv WHERE k = $1', [k])).rows[0]; return r ? r.v : null; },
+  set: function (k, v) { return db.pool.query('INSERT INTO growth_kv (k, v) VALUES ($1, $2) ON CONFLICT (k) DO UPDATE SET v = $2', [k, v]); },
+  del: function (k) { return db.pool.query('DELETE FROM growth_kv WHERE k = $1', [k]); }
+};
 
 async function dailyReport() {
   var a = (await db.pool.query("SELECT v FROM growth_kv WHERE k='admin_chat'")).rows[0];
@@ -277,6 +290,8 @@ async function tick() {
       }
     }
     if (t.h === 9 && t.m === 0) await dailyReport();
+    // Ligt een platform langer dan een half uur plat, dan hoort de beheerder dat (en ook als het weer werkt)
+    await platforms.watch(notifyAdmin, kv);
   } catch (e) {
     console.error('[growth] planner:', e.message);
   }

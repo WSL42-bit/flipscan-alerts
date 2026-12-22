@@ -57,33 +57,22 @@ test('median asking price only for single, comparable products', () => {
   assert.ok(withStats.includes('playstation 5') && withStats.includes('iphone 13'));
 });
 
-test('status per platform: a blocked platform shows up with its error, a working one with its count', async () => {
+test('a paused or failing platform does not break the feed, the others still show', async () => {
   const S = livefeed.scrapers;
   const orig = { ...S };
   const err = console.error;
-  console.error = () => {};
+  const logged = [];
+  console.error = m => logged.push(String(m));
   try {
     S.marktplaats = { search: async () => [{ id: 'm1', title: 'iPhone 13 128GB', price: 300, image: 'https://x/y.jpg', platform: 'marktplaats' }] };
     S.vinted = { search: async () => { throw new Error('Vinted HTTP 403'); } };
-    S.ebay = { search: async () => [] };
+    S.ebay = { search: async () => { throw Object.assign(new Error('eBay staat op pauze'), { skipped: true }); } };
     await livefeed.refresh();
-    let st = livefeed.status();
-    assert.equal(st.marktplaats.ok, true);
-    assert.equal(st.marktplaats.items, 4);
-    assert.equal(st.vinted.ok, false);
-    assert.equal(st.vinted.error, 'Vinted HTTP 403');
-    assert.equal(st.vinted.lastOkAt, null);
-    assert.equal(st.vinted.failsInARow, 1);
-    assert.equal(st.ebay.ok, true, 'geen resultaten is geen storing');
-    await livefeed.refresh();
-    assert.equal(livefeed.status().vinted.failsInARow, 2);
-    // Komt het platform terug, dan is de fout weg
-    S.vinted = { search: async () => [] };
-    await livefeed.refresh();
-    st = livefeed.status();
-    assert.equal(st.vinted.ok, true);
-    assert.equal(st.vinted.error, null);
-    assert.equal(st.vinted.failsInARow, 0);
+    const feed = livefeed.get();
+    assert.ok(feed.items.length >= 1);
+    assert.ok(feed.items.every(it => it.platform === 'marktplaats'));
+    assert.ok(logged.some(m => m.includes('Vinted HTTP 403')), 'een echte fout staat in de log');
+    assert.ok(!logged.some(m => m.includes('pauze')), 'overslaan is geen fout en hoort niet in de log');
   } finally {
     Object.assign(S, orig);
     console.error = err;

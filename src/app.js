@@ -15,6 +15,7 @@ function createApp(deps) {
     telegram: deps.telegram || require('./telegram'),
     growth: deps.growth || require('./growth'),
     livefeed: deps.livefeed || require('./livefeed'),
+    platforms: deps.platforms || require('./platforms'),
     video: deps.video || require('./video'),
     render: deps.render || require('./render'),
     origin: deps.origin || require('./origin'),

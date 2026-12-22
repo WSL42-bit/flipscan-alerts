@@ -52,7 +52,7 @@ bezoeker -> flipscanalerts.nl (Cloudflare Worker "flipscan-alerts")
 ## Controleren na het live zetten
 
 - https://flipscanalerts.nl/health geeft `{"ok":true}`.
-- https://flipscanalerts.nl/api/status laat per platform zien of de laatste ronde lukte (`ok`, en anders de fout). Wordt elke 4 minuten ververst.
+- https://flipscanalerts.nl/api/status laat per platform zien of het werkt (`ok`), of het op pauze staat en wat de laatste fout was. Bij eBay staat er ook hoe vaak een zoekterm aan de beurt komt (`everySec`).
 - https://flipscanalerts.nl/robots.txt noemt `https://flipscanalerts.nl/sitemap.xml` (niet het Railway adres).
 - Homepage: de console typt, er staan echte advertenties, geen lege vakken.
 - Stuur `/login` naar de bot, open het dashboard, maak een zoekopdracht en zet hem uit en aan.

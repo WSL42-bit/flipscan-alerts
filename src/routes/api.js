@@ -113,10 +113,10 @@ module.exports = function (ctx) {
     res.json({ updatedAt: c.updatedAt, checked: c.checked, items: items });
   });
 
-  // Bereikbaarheid per platform, gemeten in de laatste ronde van de live feed (elke 4 minuten)
+  // Bereikbaarheid per platform: werkt het, staat het op pauze, en wat was de laatste fout
   router.get('/api/status', function (req, res) {
     res.set('Cache-Control', 'no-store');
-    res.json({ platforms: ctx.livefeed.status ? ctx.livefeed.status() : {} });
+    res.json({ platforms: ctx.platforms.status() });
   });
 
   // Founder plekken. left is 0 zolang FOUNDER_ENABLED niet op 1 staat.

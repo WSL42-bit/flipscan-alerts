@@ -42,7 +42,8 @@ src/
   matching.js         past een advertentie bij een zoekopdracht?
   worker.js           zoekopdrachten checken en meldingen afleveren
   metrics.js          meet hoe vaak we checken en hoe snel een melding aankomt (laatste uur)
-  scrapers/           marktplaats.js, vinted.js, ebay.js
+  scrapers/           marktplaats.js, vinted.js, ebay.js, guard.js (bewaker: pauze bij blokkade, daglimiet)
+  platforms.js        de drie scrapers met hun bewaker, stand per platform, bericht aan de beheerder bij storing
   livefeed.js         echte advertenties voor de homepage en het dealskanaal
   growth.js           bronmeting, dagrapport, /stats, founder en vriendenactie (die laatste twee staan uit)
   channel.js          berichten voor het dealskanaal @FlipScanDeals

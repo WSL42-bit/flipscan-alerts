@@ -41,7 +41,8 @@ function setup(overrides = {}) {
   const livefeed = { get: () => ({ updatedAt: '2026-12-22T10:00:00.000Z', checked: 90, stats: { 'playstation 5': { median: 400 } },
     items: [{ id: 'vinted:1', title: 'PlayStation 5', price: 320, query: 'playstation 5', platform: 'vinted' }, { id: 'vinted:2', title: 'Nike Dunk', price: 80, query: 'nike dunk', platform: 'vinted' }] }) };
   const env = { TELEGRAM_BOT_TOKEN: TOKEN, ...overrides.env };
-  const app = createApp({ pool, telegram, growth, livefeed, video: {}, stripe: overrides.stripe || null, env });
+  const platforms = { status: () => ({ marktplaats: { ok: true, paused: false }, vinted: { ok: false, paused: true, error: 'Vinted HTTP 403' }, ebay: { ok: true, paused: false, everySec: 63 } }) };
+  const app = createApp({ pool, telegram, growth, livefeed, platforms, video: {}, stripe: overrides.stripe || null, env });
   return { app, calls };
 }
 
@@ -158,7 +159,10 @@ test('live feed and founder are public, cached for a minute and keep their shape
     const status = await get('/api/status');
     assert.equal(status.status, 200);
     assert.equal(status.headers.get('cache-control'), 'no-store');
-    assert.deepEqual(Object.keys(await status.json()), ['platforms']);
+    const st = await status.json();
+    assert.deepEqual(Object.keys(st), ['platforms']);
+    assert.equal(st.platforms.vinted.error, 'Vinted HTTP 403');
+    assert.equal(st.platforms.ebay.everySec, 63);
   });
 });
 

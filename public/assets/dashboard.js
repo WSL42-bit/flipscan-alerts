@@ -344,7 +344,23 @@
     }
   }
 
+  // Ligt een platform eruit, dan zeggen we dat eerlijk in plaats van stil niks te sturen
+  function platformNote(platforms) {
+    var names = { marktplaats: 'Marktplaats', vinted: 'Vinted', ebay: 'eBay' };
+    var down = Object.keys(names).filter(function (p) {
+      var s = platforms && platforms[p];
+      return s && s.ok === false && s.downSince && Date.now() - Date.parse(s.downSince) > 5 * 60 * 1000;
+    }).map(function (p) { return names[p]; });
+    var el = $('platnote');
+    if (!down.length) { el.hidden = true; return; }
+    var list = down.length === 1 ? down[0] : down.slice(0, -1).join(', ') + ' en ' + down[down.length - 1];
+    el.textContent = list + (down.length === 1 ? ' geeft' : ' geven') + ' op dit moment geen resultaten. ' +
+      (down.length === 3 ? 'We proberen het steeds opnieuw.' : 'De rest loopt gewoon door, en we pakken ' + (down.length === 1 ? 'het' : 'ze') + ' vanzelf weer op.');
+    el.hidden = false;
+  }
+
   bind();
   init();
+  fetch('/api/status').then(function (r) { return r.json(); }).then(function (d) { platformNote(d.platforms); }).catch(function () {});
   fetch('/api/live-feed').then(function (r) { return r.json(); }).then(function (d) { state.live = d.items || []; if (state.me) renderPreview(); }).catch(function () {});
 })();

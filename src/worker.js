@@ -74,6 +74,8 @@ function createWorker(pool, telegram, sources) {
           });
         } catch (e) {
           res.ok = false;
+          // Overgeslagen (platform op pauze of nog niet aan de beurt) is geen storing: volgende ronde opnieuw
+          if (e.skipped) continue;
           metrics.scrapeError(p);
           console.error('[' + p + '] ' + terms[i] + ': ' + e.message);
         }
@@ -276,11 +278,7 @@ function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&
 var live = null;
 function instance() {
   if (!live) {
-    live = createWorker(require('./db').pool, require('./telegram'), {
-      marktplaats: require('./scrapers/marktplaats'),
-      vinted: require('./scrapers/vinted'),
-      ebay: require('./scrapers/ebay')
-    });
+    live = createWorker(require('./db').pool, require('./telegram'), require('./platforms').sources('worker'));
   }
   return live;
 }
